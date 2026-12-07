@@ -36,14 +36,14 @@ In 2025, a growing set of specialized Filecoin onramps created products that mee
 
 ## New Building Blocks for Web3 Infrastructure: Filecoin Onchain Cloud
 
-[Filecoin Onchain Cloud](https://filecoin.cloud) was unveiled during Devconnect Buenos Aires, marking one of the most important protocol-level expansions in Filecoin's history. It introduced transparent, verifiable, onchain storage and programmable payments. For end users, this means applications where data ownership, service delivery, and payments are transparently enforced onchain, instead of relying on opaque cloud providers and off-chain trust. These new protocol capabilities helped upgrade robust offerings from Filecoin onramps like Storacha and Akave with onchain verification and service provider payments, and unlocked a new class of direct dApp and Web3 builder integrations with the Filecoin network.
+[Filecoin Onchain Cloud](/products/warm-storage) was unveiled during Devconnect Buenos Aires, marking one of the most important protocol-level expansions in Filecoin's history. It introduced transparent, verifiable, onchain storage and programmable payments. For end users, this means applications where data ownership, service delivery, and payments are transparently enforced onchain, instead of relying on opaque cloud providers and off-chain trust. These new protocol capabilities helped upgrade robust offerings from Filecoin onramps like Storacha and Akave with onchain verification and service provider payments, and unlocked a new class of direct dApp and Web3 builder integrations with the Filecoin network.
 
 Filecoin Onchain Cloud introduces several composable building blocks that make it easier to build, price, and operate verifiable storage services onchain:
 
 - **[Synapse SDK](https://docs.filecoin.cloud/getting-started/)**: Connects builders to Filecoin Onchain Cloud with simple APIs.
 - **[Filecoin Pin](https://pin.filecoin.cloud/)**: Developer-friendly IPFS pinning onchain.
 - **[Filecoin Pay](https://pay.filecoin.cloud/)**: Enables onchain payments for verifiable service performance.
-- **[Filecoin Warm Storage Service](https://filecoin.cloud/warm-storage-service)**: Storage tier that delivers persistent, Filecoin-backed storage with fast, highly-available retrieval.
+- **[Filecoin Warm Storage Service](/products/warm-storage)**: Storage tier that delivers persistent, Filecoin-backed storage with fast, highly-available retrieval.
 - **[Filecoin Beam](https://filbeam.com/)**: Service bridging verifiable data movement across onchain and off-chain systems.
 - Composable service contracts designed to be forkable, inspectable, and upgradable.
 
@@ -123,7 +123,7 @@ Let's review the progress we made toward these goals.
 The Filecoin ecosystem oriented technical, product, and business workstreams toward strengthening the paid deal pipeline and making Filecoin services easier to use.
 
 - Filecoin onramps like Akave, Storacha, Lighthouse, and Ramo were major drivers of paid conversations for Filecoin services through premium, use case-specific offerings for Web2 enterprise, Web3, and large institutional datasets.
-- Advancements like [PDP](/blog/introducing-proof-of-data-possession-pdp-verifiable-hot-storage-on-filecoin/) and [Filecoin Warm Storage Service](https://filecoin.cloud/warm-storage-service) unlocked a new class of warm and hot storage applications on Filecoin –– expanding paid services for data-intensive markets requiring low-latency access, like AI and DePIN.
+- Advancements like [PDP](/blog/introducing-proof-of-data-possession-pdp-verifiable-hot-storage-on-filecoin/) and [Filecoin Warm Storage Service](/products/warm-storage) unlocked a new class of warm and hot storage applications on Filecoin –– expanding paid services for data-intensive markets requiring low-latency access, like AI and DePIN.
 - FF launched and led the Client Success Working Group (CSWG) to strengthen and streamline the client onboarding pipeline. CSWG brought together key contributors to dig deep into onboarding metrics, troubleshoot challenges faced by onramps and clients, and accelerate successful client adoption and retention.
 - [Filecoin Pay](https://pay.filecoin.cloud/) enables easy onchain payments for Filecoin services. The token-agnostic service provides a secure billing wallet and smooth integration into smart contracts. Filecoin Pay replaces invoices, credit cards, and trust in billing teams or third-party processors with smart contract payments that settle automatically.
 

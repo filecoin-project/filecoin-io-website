@@ -56,15 +56,15 @@ As storage costs climb at the same time that storage needs are growing rapidly, 
 
 And we’re building for the AI era, placing storage close to GPU compute in neocloud facilities so training and inference data stays accessible, fast, and affordable with a new [storage-for-neocloud offering](https://www.fil.one/host) that places Fil One next to GPU compute.
 
-### [AI Agent Skills and Tooling](https://filecoin.cloud/showcase)
+### [AI Agent Skills and Tooling](/products/agents)
 
 AI agents are becoming storage customers in their own right. They generate a steady stream of output that needs to be kept or shared, and they need to buy storage programmatically, without a sales cycle or enterprise contract.
 
 Filecoin tooling is making it incredibly easy for agents to choose and buy storage directly. Filecoin’s publish skill takes any file or folder and returns a public link that stays live and can be verified. The Filecoin MCP server and foc-cli give agents the same result from the terminal or inside an AI assistant. In each case, a storage provider proves it holds the data, and payment settles onchain. Or, for agents that prefer to use S3, [Fil One’s documentation](https://docs.fil.one/) surfaces exactly how to choose and use Filecoin’s high performance network instead of getting locked into an expensive incumbent.
 
-### [IPFS Migration Tools Converting Customers](https://filecoin.cloud/ipfs2filecoin)
+### [IPFS Migration Tools Converting Customers](/products/ipfs#migrate)
 
-Filecoin storage has released features that make it a first class destination for IPFS content in 2026. New, easy [migration tools](https://filecoin.cloud/ipfs2filecoin) give users a more cost-effective option attached to a wallet, not a user account, with content addressing. Already, [several teams](https://filecoin.io/blog/New-IPFS-Tools-Launch-on-Filecoin) are choosing to store their pinned IPFS data on Filecoin, from NFT platforms to institutions with legal and compliance obligations around their data.
+Filecoin storage has released features that make it a first class destination for IPFS content in 2026. New, easy [migration tools](/products/ipfs#migrate) give users a more cost-effective option attached to a wallet, not a user account, with content addressing. Already, [several teams](https://filecoin.io/blog/New-IPFS-Tools-Launch-on-Filecoin) are choosing to store their pinned IPFS data on Filecoin, from NFT platforms to institutions with legal and compliance obligations around their data.
 
 ## A Single Cohesive Strategy for a New Era: Closing the Economic Loop
 

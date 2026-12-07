@@ -16,7 +16,7 @@ categories:
 
 _Early integrations from Ethereum Name Service (ENS), the ERC-8004 community, Monad, Akave, Storacha, and more_
 
-**Buenos Aires, Argentina — November 18, 2025:** Today, the Filecoin ecosystem launched [Filecoin Onchain Cloud](http://www.filecoin.cloud), a decentralized cloud platform that brings verifiable storage, fast retrieval, and programmable payments fully onchain. Developers are already experimenting with early integrations from the ERC-8004 community, Ethereum Name Service (ENS), KYVE, Monad, Safe, Akave, Storacha, and more.
+**Buenos Aires, Argentina — November 18, 2025:** Today, the Filecoin ecosystem launched [Filecoin Onchain Cloud](/products/warm-storage), a decentralized cloud platform that brings verifiable storage, fast retrieval, and programmable payments fully onchain. Developers are already experimenting with early integrations from the ERC-8004 community, Ethereum Name Service (ENS), KYVE, Monad, Safe, Akave, Storacha, and more.
 
 ## Centralized Outages Expose Crypto’s Dependence
 
@@ -89,7 +89,7 @@ Filecoin Onchain Cloud lays the groundwork for a verifiable cloud ecosystem. Its
 
 Filecoin Onchain Cloud is live on Filecoin testnet today, with mainnet launch planned for January 2026.
 
-Learn more at [filecoin.cloud](https://filecoin.cloud).
+Learn more at [filecoin.cloud](/products/warm-storage).
 
 ---
 

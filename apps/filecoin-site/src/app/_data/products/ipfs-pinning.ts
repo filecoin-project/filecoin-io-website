@@ -15,8 +15,9 @@ export const TITLE = 'IPFS'
 /** The on-page "Moving a big IPFS archive?" section. */
 const MIGRATE_ID = 'migrate'
 
-/** The IPFS-to-Filecoin migration guide on filecoin.cloud: the hero's "Migrate from IPFS" and the migration card. */
-const MIGRATION_GUIDE = 'https://filecoin.cloud/ipfs2filecoin'
+/** The IPFS-to-Filecoin migration guide in the docs: the hero's "Migrate from IPFS" and the migration card. */
+const MIGRATION_GUIDE =
+  'https://docs.filecoin.io/build-on-filecoin/cookbook/filecoin-pin/migrate-ipfs-pins'
 
 export const HERO = {
   title: ['IPFS stored', 'on Filecoin'],

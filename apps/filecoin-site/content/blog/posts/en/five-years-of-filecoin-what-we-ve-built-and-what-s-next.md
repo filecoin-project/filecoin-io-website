@@ -155,7 +155,7 @@ When you can verify what happens to your data, you truly own it in tangible ways
 
 In November, we're releasing the first capabilities of Filecoin Onchain Cloud. This platform marks a major expansion of the network and serves as an entry point for a new generation of builders, advancing Filecoin’s mission to preserve humanity’s information.
 
-Ready to take back the cloud? Join the waitlist at [filecoin.cloud](https://www.filecoin.cloud/).
+Ready to take back the cloud? Join the waitlist at [filecoin.cloud](/products/warm-storage).
 
 ## Get Involved
 
@@ -163,4 +163,4 @@ Ready to take back the cloud? Join the waitlist at [filecoin.cloud](https://www.
 - Help celebrate [Filecoin's 5th birthday](http://fil.org/events/filecoins-5th-birthday)
 - Learn more at [Virtual FIL Dev Summit 7](https://www.fildev.io/FDS-7), happening October 16 and 17
 - Join us for the Filecoin Onchain Cloud Launch at [DePIN Day, co-hosted by Fluence and Filecoin Foundation](https://luma.com/depin-day-ba), on November 18 in Buenos Aires, Argentina, alongside Devconnect
-- Join the waitlist at [Filecoin.cloud](https://www.filecoin.cloud/)
+- Join the waitlist at [Filecoin.cloud](/products/warm-storage)

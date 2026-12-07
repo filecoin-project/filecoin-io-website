@@ -13,7 +13,7 @@ dim_image: true
 
 Filecoin was created to offer a better foundation for the world’s data: free from centralized control, verifiable, and resilient by design. In the five years since Filecoin network launch, the Filecoin community has done the hard work of turning that vision into reality.
 
-With its early focus on scaling storage capacity, the Filecoin network has successfully become the world’s largest decentralized storage network, with exbibytes of capacity. And [the network made huge improvements in 2025](/blog/filecoin-in-2025-year-in-review/), with major protocol upgrades as well as the launch of [Filecoin Onchain Cloud](https://filecoin.cloud/).
+With its early focus on scaling storage capacity, the Filecoin network has successfully become the world’s largest decentralized storage network, with exbibytes of capacity. And [the network made huge improvements in 2025](/blog/filecoin-in-2025-year-in-review/), with major protocol upgrades as well as the launch of [Filecoin Onchain Cloud](/products/warm-storage).
 
 This year marks a shift in ecosystem focus, away from growing supply and towards scaling demand. In 2026, the community is focused on driving paid, onchain storage deals and improving network economics.
 
@@ -33,7 +33,7 @@ In 2026, the Filecoin community is investing in generating paid, onchain usage t
 
 Across the ecosystem, efforts are aligning to convert real-world storage demand into paid, onchain Filecoin services. Filecoin technology is being packaged for the real needs of global customers today and tomorrow, from traditional object storage to AI use cases and easy agentic pathways. The ecosystem is pairing this technology with expanded business models and go-to-market strategies so that paying customers worldwide can quickly and easily start using Filecoin in their existing workflows.
 
-A critical enabler of the network’s competitive product offerings is [Filecoin Onchain Cloud](https://filecoin.cloud), extending the network from a powerful storage protocol into programmable cloud services that teams can integrate into real workflows. This unlocks new classes of applications where verifiable storage creates differentiated value.
+A critical enabler of the network’s competitive product offerings is [Filecoin Onchain Cloud](/products/warm-storage), extending the network from a powerful storage protocol into programmable cloud services that teams can integrate into real workflows. This unlocks new classes of applications where verifiable storage creates differentiated value.
 
 ### The Plan
 
@@ -87,7 +87,7 @@ Get started:
 
 - Builders: Get started with the Filecoin Onchain Cloud [Synapse SDK](https://docs.filecoin.cloud/getting-started/) and a growing set of tools and integrations supported by the ecosystem. Join the [FIL-B developer community](https://fil.builders/) for technical roadmaps, resources, and upcoming hackathons like [PL Genesis](https://pl-genesis-frontiers-of-collaboration-hackathon.devspot.app/?activeTab=prizes).
 
-- Storage providers: Support paid storage and retrieval service offerings via the [Filecoin Warm Storage Service](https://filecoin.cloud/warm-storage-service) and apply to join Filecoin Onchain Cloud’s [storage provider whitelist](https://filecoin.cloud/service-providers).
+- Storage providers: Support paid storage and retrieval service offerings via the [Filecoin Warm Storage Service](/products/warm-storage) and apply to join Filecoin Onchain Cloud’s [storage provider whitelist](/products/warm-storage#providers).
 
 - Onramps and service providers: Bring more paid deals onchain using Filecoin Onchain Cloud tooling, including resources for interoperable payments using [Filecoin Pay](https://pay.filecoin.cloud/), IPFS-compatible storage with [Filecoin Pin](https://docs.filecoin.io/builder-cookbook/filecoin-pin), and more.
 

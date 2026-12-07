@@ -20,7 +20,7 @@ Together, these events signaled expansion from a decentralized storage layer tow
 
 ## Filecoin Onchain Cloud Launch @ DePIN Day
 
-At the heart of Filecoin’s appearances in Buenos Aires was [DePIN Day 2025](https://depinspace.co/depin-day/buenos-aires/), where Filecoin Foundation and FilOz unveiled [Filecoin Onchain Cloud](https://filecoin.cloud/), a groundbreaking platform extending Filecoin’s decentralized storage into a fully verifiable, programmable cloud infrastructure. 
+At the heart of Filecoin’s appearances in Buenos Aires was [DePIN Day 2025](https://depinspace.co/depin-day/buenos-aires/), where Filecoin Foundation and FilOz unveiled [Filecoin Onchain Cloud](/products/warm-storage), a groundbreaking platform extending Filecoin’s decentralized storage into a fully verifiable, programmable cloud infrastructure. 
 
 The Filecoin Onchain Cloud announcement, set against the backdrop of [a global Cloudflare outage](https://blog.cloudflare.com/18-november-2025-outage/), drew nearly 300 in-person attendees at DePIN Day, and the launch video had a cumulative reach of nearly 430K impressions and video views, signifying one of the year's most significant launches in decentralized infrastructure. 
 
@@ -40,7 +40,7 @@ Filecoin Onchain Cloud is just the start of a major expansion of the Filecoin ne
 
 Over [500 early builders](https://app.akindo.io/wave-hacks/1PRjgGzKaTqXaQBBl?tab=overview) have already been experimenting with Filecoin Onchain Cloud for the last three months, building new dApps, tools, and communities with onchain verifiable storage and services. Filecoin Onchain Cloud is live on Filecoin testnet today, with mainnet launch planned for January 2026. 
 
-Visit [filecoin.cloud](http://filecoin.cloud) to learn more and get started!
+Visit [filecoin.cloud](/products/warm-storage) to learn more and get started!
 
 ## FIL Dev Summit 7 
 
@@ -48,7 +48,7 @@ Held just prior to the Filecoin Onchain Cloud launch, Filecoin Dev Summit 7 brou
 
 ### Filecoin Onchain Cloud and Beyond
 
-A key theme at FDS-7 was, naturally, the upcoming Filecoin Onchain Cloud launch.  Throughout the event, teams showcased Filecoin Onchain Cloud’s composable set of onchain services, including [Filecoin Beam](https://filbeam.com/), [Filecoin Pin](https://github.com/filecoin-project/filecoin-pin), [Filecoin Pay](https://pay.filecoin.cloud/), and the [Filecoin Warm Storage  Service](https://filecoin.cloud/warm-storage-service), and went deep on the architecture. Conversations went beyond the initial scope of the alpha launch and outlined improvements to support the broader needs of wider use cases, including interacting with AI agents, web payment standards, more durable data, faster resolution, and flexible access-controls. To dive deeper, check out these videos from FDS-7. 
+A key theme at FDS-7 was, naturally, the upcoming Filecoin Onchain Cloud launch.  Throughout the event, teams showcased Filecoin Onchain Cloud’s composable set of onchain services, including [Filecoin Beam](https://filbeam.com/), [Filecoin Pin](https://github.com/filecoin-project/filecoin-pin), [Filecoin Pay](https://pay.filecoin.cloud/), and the [Filecoin Warm Storage  Service](/products/warm-storage), and went deep on the architecture. Conversations went beyond the initial scope of the alpha launch and outlined improvements to support the broader needs of wider use cases, including interacting with AI agents, web payment standards, more durable data, faster resolution, and flexible access-controls. To dive deeper, check out these videos from FDS-7. 
 
 Intro to Filecoin Onchain Cloud: 
 

@@ -45,7 +45,7 @@ export const WARM_STORAGE: Offer = {
   ],
   cta: {
     label: 'Get started',
-    href: 'https://filecoin.cloud/',
+    href: PATHS.PRODUCTS_WARM_STORAGE.path,
     ref: 'pricing-warm-get-started',
   },
 }

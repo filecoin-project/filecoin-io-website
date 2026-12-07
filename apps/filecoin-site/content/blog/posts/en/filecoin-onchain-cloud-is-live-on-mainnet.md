@@ -50,7 +50,7 @@ Autonomous agents introduce storage constraints that traditional systems simply 
 - Designed for autonomous workloads. Filecoin Onchain Cloud runs on programmable payment rails with storage agreements that execute onchain, payments that settle automatically as proofs succeed, with no credit cards or no centralized accounts. Built for the day where agents are first-class cloud users.
 - No credit cards or centralized accounts. Filecoin Onchain Cloud enables direct onchain storage agreements between agents and providers with no intermediaries.
 
-Filecoin Onchain Cloud is enabling builders to tackle agent observability across sessions, A2A interoperability via ERC-8004, and tamper-evident reasoning traces accessible to other agents. The foundational building blocks are live on mainnet today. For teams actively building in this space, the [Agents: Requests for Startups](https://filecoin.cloud/agents) page outlines open opportunities for builders, from agentic storage SDKs to onchain agent registries to agent reputation systems built on provable data.
+Filecoin Onchain Cloud is enabling builders to tackle agent observability across sessions, A2A interoperability via ERC-8004, and tamper-evident reasoning traces accessible to other agents. The foundational building blocks are live on mainnet today. For teams actively building in this space, the [Agents: Requests for Startups](/products/agents) page outlines open opportunities for builders, from agentic storage SDKs to onchain agent registries to agent reputation systems built on provable data.
 
 For AI pipeline builders, if your pipeline ingests datasets, runs transformations, or stages model checkpoints and you need to prove what touched what and when, that record exists, is public, and can't be altered retroactively. 
 
@@ -98,7 +98,7 @@ Try pointing an AI Agent with the [CLI and AI agent skill](https://github.com/FI
 
 ### Step 2: See where your data landed
 
-After uploading your data, you'll get back a storage provider ID. Look up your storage provider and their live performance at [filecoin.cloud/service-providers](https://filecoin.cloud/service-providers).
+After uploading your data, you'll get back a storage provider ID. Look up your storage provider and their live performance at [filecoin.io/products/warm-storage](/products/warm-storage#providers).
 
 ### Step 3: Verify your proof
 
@@ -124,6 +124,6 @@ Build your first storage deal in just 5 minutes with the [Synapse SDK Quickstart
 
 ## Current hackathons
 
-[PL Genesis — Frontiers of Collaboration Hackathon](https://pl-genesis-frontiers-of-collaboration-hackathon.devspot.app/?activeTab=overview) — Deadline is March 31. Two bounties map directly to what's being built on FOC: Agent Only and Agents With Receipts — ERC-8004, which connects directly to the agent identity and observability infrastructure described above. If you're exploring the [Request for Startups program](https://filecoin.cloud/agents?utm_source=blog&utm_medium=owned&utm_campaign=mainnet), this is your on-ramp.
+[PL Genesis — Frontiers of Collaboration Hackathon](https://pl-genesis-frontiers-of-collaboration-hackathon.devspot.app/?activeTab=overview) — Deadline is March 31. Two bounties map directly to what's being built on FOC: Agent Only and Agents With Receipts — ERC-8004, which connects directly to the agent identity and observability infrastructure described above. If you're exploring the [Request for Startups program](/products/agents), this is your on-ramp.
 
 [World Build Labs](https://worldbuildlabs.com) - A Worldcoin program for founders building hyperscale apps on the data layer for AI. Applications are open through April 23. 

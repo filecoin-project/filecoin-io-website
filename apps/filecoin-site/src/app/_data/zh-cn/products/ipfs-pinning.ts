@@ -15,7 +15,8 @@ export const PATH = zh('/products/ipfs')
 export const TITLE = 'IPFS'
 
 const MIGRATE_ID = 'migrate'
-const MIGRATION_GUIDE = 'https://filecoin.cloud/ipfs2filecoin'
+const MIGRATION_GUIDE =
+  'https://docs.filecoin.io/build-on-filecoin/cookbook/filecoin-pin/migrate-ipfs-pins'
 
 export const HERO = {
   title: ['IPFS 内容', '存储在 Filecoin 上'],

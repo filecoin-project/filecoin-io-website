@@ -18,7 +18,7 @@ Filecoin was built from day one to persist the InterPlanetary File System (IPFS)
 
 IPFS doesn't promise that your data sticks around on its own. Nothing on the network is obligated to keep a copy, so most people pay a pinning service (such as Pinata, or previously Infura or Storacha) to guarantee their files stay hosted and reachable, the way you'd pay for web hosting. You can now get that same guarantee from Filecoin: your pinned IPFS data, same CIDs, no changes needed, at roughly a third the cost of the cheapest pinning alternative we compared.
 
-## Step one: [Meet IPFS → Filecoin](http://filecoin.cloud/ipfs2filecoin)
+## Step one: [Meet IPFS → Filecoin](/products/ipfs#migrate)
 
 Migrate your existing CIDs from any public IPFS gateway.
 
@@ -58,4 +58,4 @@ Teams are already choosing to store their pinned IPFS data on Filecoin, from NFT
 
 IPFS public gateway infrastructure is [changing](https://blog.ipfs.tech/2026-08-beyond-sponsored-gateways/) but whatever happens at the gateway layer, the CIDs themselves don't have to depend on it. Once your data is on Filecoin, it stays stored, verifiable, and retrievable.
 
-Migrate your CIDs to Filecoin here: [https://filecoin.cloud/ipfs2filecoin](https://filecoin.cloud/ipfs2filecoin)
+Migrate your CIDs to Filecoin here: [filecoin.io/products/ipfs](/products/ipfs#migrate)

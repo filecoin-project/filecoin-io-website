@@ -23,7 +23,6 @@ const FILECOIN_DOCS_URLS = {
   storageModel: `${FILECOIN_DOCS_URL}basics/what-is-filecoin/storage-model`,
 } as const
 
-const FILECOIN_CLOUD_URL = 'https://filecoin.cloud'
 const FILECOIN_CLOUD_DOCS_URL = 'https://docs.filecoin.cloud'
 const FILECOIN_CLOUD_DOCS_URLS = {
   about: `${FILECOIN_CLOUD_DOCS_URL}/introduction/about`,
@@ -160,7 +159,6 @@ export {
   FILECOIN_CLOUD_DOCS_URL,
   FILECOIN_CLOUD_DOCS_URLS,
   FILECOIN_CLOUD_TUTORIALS_URLS,
-  FILECOIN_CLOUD_URL,
   FILECOIN_CLOUD_VIDEO_URLS,
   FILECOIN_DOCS_URL,
   FILECOIN_DOCS_URLS,

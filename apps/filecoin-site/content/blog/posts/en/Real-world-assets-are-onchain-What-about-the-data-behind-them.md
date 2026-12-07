@@ -89,4 +89,4 @@ npm run verify
 
 Available now: the reference architecture for verifiable offchain data for tokenized assets and [working demo](https://docs.filecoin.io/build-on-filecoin/cookbook/rwa-reference-architecture).
 
-We’re looking for RWA teams to apply this architecture to production data. Talk to the Filecoin team at [filecoin.cloud/contact](https://filecoin.cloud/contact).
+We’re looking for RWA teams to apply this architecture to production data. Talk to the Filecoin team at [filecoin.io](/store-data#contact).

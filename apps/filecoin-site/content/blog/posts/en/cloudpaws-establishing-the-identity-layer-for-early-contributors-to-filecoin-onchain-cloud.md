@@ -16,7 +16,7 @@ dim_image: true
 
 As Filecoin Onchain Cloud (FOC) continues its global rollout, the Filecoin network is entering a new era expanding from a decentralized storage system into a comprehensive decentralized cloud infrastructure that integrates storage, retrieval, payments, and other programmable services.
 
-Built on modules such as Warm Storage, Verifiable Retrieval, and Programmable Payments, FOC is shaping a cloud architecture designed for long-running, real-world applications ([see the official Filecoin Onchain Cloud page for details](https://filecoin.cloud/)).
+Built on modules such as Warm Storage, Verifiable Retrieval, and Programmable Payments, FOC is shaping a cloud architecture designed for long-running, real-world applications ([see the official Filecoin Onchain Cloud page for details](/products/warm-storage)).
 
 In this early phase, a key goal is ensuring that the developers, storage providers (SPs), and ecosystem contributors who are laying the groundwork for Onchain Cloud can be effectively recognized.
 

@@ -8,14 +8,17 @@ import { PageSection } from '@filecoin-foundation/ui-filecoin/PageSection'
 import { SectionContent } from '@filecoin-foundation/ui-filecoin/SectionContent'
 
 import { PATHS } from '@/constants/paths'
-import { FILECOIN_CLOUD_URL, FILECOIN_DOCS_URL } from '@/constants/siteMetadata'
+import { FILECOIN_DOCS_URL } from '@/constants/siteMetadata'
 
 import { graphicsData } from '@/data/graphicsData'
+
+import { getLocalePath } from '@/utils/getLocalePath'
 
 import { SplitSectionContent } from '@/components/SplitSectionContent'
 
 export async function HeroSection() {
   const t = await getTranslations(PATHS.BUILD_ON_FILECOIN.path)
+  const warmStoragePath = await getLocalePath(PATHS.PRODUCTS_WARM_STORAGE.path)
 
   return (
     <div className="overflow-x-hidden">
@@ -50,7 +53,7 @@ export async function HeroSection() {
                 t('hero.focDescription2'),
               ]}
               cta={[
-                <Button href={FILECOIN_CLOUD_URL} variant="primary">
+                <Button href={warmStoragePath} variant="primary">
                   {t('hero.focCta')}
                 </Button>,
               ]}

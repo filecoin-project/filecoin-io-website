@@ -2,6 +2,8 @@
 
 import { localePath } from '@/i18n/locales'
 
+import { PATHS } from '@/constants/paths'
+
 import type { StartCard } from '@/data/home'
 import { CONTACT, STORE } from '@/data/links'
 import type { Offer } from '@/data/pricing'
@@ -34,7 +36,7 @@ export const WARM_STORAGE: Offer = {
   ],
   cta: {
     label: '开始使用',
-    href: 'https://filecoin.cloud/',
+    href: zh(PATHS.PRODUCTS_WARM_STORAGE.path),
     ref: 'pricing-warm-get-started',
   },
 }
