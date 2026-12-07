@@ -12,12 +12,23 @@ import type { FeatureCard } from '@/components/sections/product/FeatureCards'
 export const PATH = PATHS.PRODUCTS_IPFS.path
 export const TITLE = 'IPFS'
 
-/** The on-page "Moving a big IPFS archive?" section. */
+/** The on-page "Migrate with your agent" section; the hero's "Migrate from IPFS" jumps to it. */
 const MIGRATE_ID = 'migrate'
 
-/** The IPFS-to-Filecoin migration guide in the docs: the hero's "Migrate from IPFS" and the migration card. */
+/** The docs' migration guide (how it works): the migration card and the section's first link. */
 const MIGRATION_GUIDE =
   'https://docs.filecoin.io/build-on-filecoin/cookbook/filecoin-pin/migrate-ipfs-pins'
+
+/** The same migration as commands to run by hand. */
+const MIGRATION_WALKTHROUGH = `${MIGRATION_GUIDE}/command-line`
+
+/**
+ * The runbook an agent follows end to end. It is still served from its filecoin.cloud address,
+ * which prompts already copied name, so that address has to keep answering. It moves to this
+ * site, and this constant with it, once its key handling has had a security review.
+ */
+export const MIGRATION_RUNBOOK =
+  'https://filecoin.cloud/ipfs2filecoin/migrate.md'
 
 export const HERO = {
   title: ['IPFS stored', 'on Filecoin'],
@@ -27,11 +38,8 @@ export const HERO = {
     href: 'https://docs.filecoin.io/build-on-filecoin/cookbook/filecoin-pin/getting-started',
     ref: 'ipfs-pinning-start-pinning',
   },
-  secondary: {
-    label: 'Migrate from IPFS',
-    href: MIGRATION_GUIDE,
-    ref: 'ipfs-pinning-migrate-guide',
-  },
+  // An in-page jump, so it carries no `ref`: a tracked `#` link counts as a sales click.
+  secondary: { label: 'Migrate from IPFS', href: `#${MIGRATE_ID}` },
 } as const
 
 export const USES: { title: string; cards: FeatureCard[] } = {
@@ -96,8 +104,33 @@ export const PRICING: {
   ],
 }
 
-export const MIGRATE = {
+/** "Migrate with your agent": the prompt to hand a coding agent, and the docs for reading first. */
+export const MIGRATE_AGENT = {
   sectionId: MIGRATE_ID,
+  title: 'Migrate with your agent',
+  body: 'Give this line to Claude Code, Cursor or any coding agent. It works through your list of CIDs, moves each one to Filecoin unchanged and reports back what landed.',
+  prompt: {
+    label: 'Prompt',
+    lines: [
+      `Migrate my IPFS data to Filecoin: read ${MIGRATION_RUNBOOK} and follow it.`,
+    ],
+  },
+  note: 'The migration signs with a key you provide and can spend up to your deposit, so use a wallet kept for this migration and nothing else.',
+  links: [
+    {
+      label: 'How the migration works',
+      href: MIGRATION_GUIDE,
+      ref: 'ipfs-pinning-migration-how',
+    },
+    {
+      label: 'Run it yourself',
+      href: MIGRATION_WALKTHROUGH,
+      ref: 'ipfs-pinning-migration-manual',
+    },
+  ],
+} as const
+
+export const MIGRATE = {
   title: ['Moving a big IPFS archive?'],
   body: 'For archives over 500 GB, we’ll help you plan the migration so your CIDs and links don’t break.',
   primary: {

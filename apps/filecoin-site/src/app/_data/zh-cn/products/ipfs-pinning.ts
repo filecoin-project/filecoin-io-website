@@ -17,6 +17,9 @@ export const TITLE = 'IPFS'
 const MIGRATE_ID = 'migrate'
 const MIGRATION_GUIDE =
   'https://docs.filecoin.io/build-on-filecoin/cookbook/filecoin-pin/migrate-ipfs-pins'
+const MIGRATION_WALKTHROUGH = `${MIGRATION_GUIDE}/command-line`
+
+export { MIGRATION_RUNBOOK } from '@/data/products/ipfs-pinning'
 
 export const HERO = {
   title: ['IPFS 内容', '存储在 Filecoin 上'],
@@ -26,11 +29,7 @@ export const HERO = {
     href: 'https://docs.filecoin.io/build-on-filecoin/cookbook/filecoin-pin/getting-started',
     ref: 'ipfs-pinning-start-pinning',
   },
-  secondary: {
-    label: '从 IPFS 迁移',
-    href: MIGRATION_GUIDE,
-    ref: 'ipfs-pinning-migrate-guide',
-  },
+  secondary: { label: '从 IPFS 迁移', href: `#${MIGRATE_ID}` },
 } as const
 
 export const USES: { title: string; cards: FeatureCard[] } = {
@@ -94,8 +93,32 @@ export const PRICING: {
   ],
 }
 
-export const MIGRATE = {
+export const MIGRATE_AGENT = {
   sectionId: MIGRATE_ID,
+  title: '让你的 Agent 来迁移',
+  body: '把这行提示交给 Claude Code、Cursor 或任何编程 Agent。它会逐一处理你的 CID 列表，把每个 CID 原样迁移到 Filecoin，并报告迁移结果。',
+  prompt: {
+    label: 'Prompt',
+    lines: [
+      `把我的 IPFS 数据迁移到 Filecoin：阅读 ${en.MIGRATION_RUNBOOK} 并按照其中的步骤执行。`,
+    ],
+  },
+  note: '迁移会使用你提供的密钥签名，最多可花费你存入的金额，因此请使用专门用于这次迁移的钱包。',
+  links: [
+    {
+      label: '迁移的工作原理',
+      href: MIGRATION_GUIDE,
+      ref: 'ipfs-pinning-migration-how',
+    },
+    {
+      label: '自己动手执行',
+      href: MIGRATION_WALKTHROUGH,
+      ref: 'ipfs-pinning-migration-manual',
+    },
+  ],
+} as const
+
+export const MIGRATE = {
   title: ['要迁移大型 IPFS 归档？'],
   body: '对于超过 500 GB 的归档，我们会帮你规划迁移，确保 CID 和链接不会失效。',
   primary: {

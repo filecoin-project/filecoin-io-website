@@ -17,6 +17,7 @@ import CostComparison from '@/components/sections/home/CostComparison'
 import StartCards from '@/components/sections/home/StartCards'
 import ClosingCta from '@/components/sections/product/ClosingCta'
 import FeatureCards from '@/components/sections/product/FeatureCards'
+import MigratePrompt from '@/components/sections/product/MigratePrompt'
 import PinCube from '@/components/sections/product/PinCube'
 import ProductHero from '@/components/sections/product/ProductHero'
 
@@ -31,7 +32,8 @@ export const viewport: Viewport = {
 
 export default async function IpfsPage({ params }: IpfsPageProps) {
   const locale = toLocale((await params).locale)
-  const { HERO, MIGRATE, PRICING, START, USES } = copy(locale).ipfs
+  const { HERO, MIGRATE, MIGRATE_AGENT, PRICING, START, USES } =
+    copy(locale).ipfs
 
   return (
     <>
@@ -46,6 +48,11 @@ export default async function IpfsPage({ params }: IpfsPageProps) {
           id="pin-pricing-title"
           data={PRICING}
           tone="white"
+          locale={locale}
+        />
+        <MigratePrompt
+          id="migrate-agent-title"
+          {...MIGRATE_AGENT}
           locale={locale}
         />
         <ClosingCta id="migrate-title" {...MIGRATE} />
