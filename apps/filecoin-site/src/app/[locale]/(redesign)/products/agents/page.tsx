@@ -19,6 +19,7 @@ import Callout from '@/components/sections/product/Callout'
 import FeatureCards from '@/components/sections/product/FeatureCards'
 import ProductHero from '@/components/sections/product/ProductHero'
 import SkillsCta from '@/components/sections/product/SkillsCta'
+import ToolCards from '@/components/sections/product/ToolCards'
 
 type AgentsPageProps = {
   params: Promise<UnsanitizedLocaleParams>
@@ -31,7 +32,7 @@ export const viewport: Viewport = {
 
 export default async function AgentsPage({ params }: AgentsPageProps) {
   const locale = toLocale((await params).locale)
-  const { HERO, SKILLS, START, TRAINING, USES } = copy(locale).agents
+  const { HERO, SKILLS, START, TOOLS, TRAINING, USES } = copy(locale).agents
 
   return (
     <>
@@ -50,6 +51,7 @@ export default async function AgentsPage({ params }: AgentsPageProps) {
         />
         <FeatureCards id="agent-uses-title" {...USES} />
         <SkillsCta id="skills-title" {...SKILLS} locale={locale} />
+        <ToolCards id="tools-title" {...TOOLS} />
         <Callout id="training-title" {...TRAINING} />
         <StartCards cards={START} locale={locale} focPrefix="agent-skills" />
       </main>

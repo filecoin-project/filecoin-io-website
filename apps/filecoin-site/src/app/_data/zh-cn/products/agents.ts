@@ -7,6 +7,7 @@ import { CONTACT } from '@/data/links'
 import { offHome, START_CARDS } from '@/data/zh-cn/home'
 
 import type { FeatureCard } from '@/components/sections/product/FeatureCards'
+import type { ToolCard } from '@/components/sections/product/ToolCards'
 
 const AGENTS_DOCS = 'https://docs.filecoin.io/core-concepts/filecoin-for-agents'
 
@@ -96,6 +97,59 @@ export const SKILLS = {
     },
   ],
 } as const
+
+export const TOOLS: { title: string; body: string; cards: ToolCard[] } = {
+  title: '更多 Agent 工具',
+  body: 'FIL Builders 的开源工具，让 Agent 现在就能使用 Filecoin 存储。',
+  cards: [
+    {
+      badge: 'CLI',
+      title: 'FOC CLI',
+      body: '在终端或 Agent 内把文件存储到 Filecoin。它负责钱包、USDFC 充值、数据集和上传，并提供 MCP 模式。',
+      links: [
+        {
+          label: '在 npm 查看',
+          href: 'https://www.npmjs.com/package/foc-cli',
+          ref: 'agent-skills-tools-foc-cli-npm',
+        },
+        {
+          label: '查看代码',
+          href: 'https://github.com/FIL-Builders/foc-cli',
+          ref: 'agent-skills-tools-foc-cli-code',
+        },
+      ],
+    },
+    {
+      badge: 'MCP 服务器',
+      title: 'FOC Storage MCP Server',
+      body: '一个 MCP 服务器，为 AI 助手提供 Filecoin 存储：上传文件、管理数据集、存入 USDFC 并选择提供者。',
+      links: [
+        {
+          label: '在 npm 查看',
+          href: 'https://www.npmjs.com/package/@fil-b/foc-storage-mcp',
+          ref: 'agent-skills-tools-foc-mcp-npm',
+        },
+        {
+          label: '查看代码',
+          href: 'https://github.com/FIL-Builders/foc-storage-mcp',
+          ref: 'agent-skills-tools-foc-mcp-code',
+        },
+      ],
+    },
+    {
+      badge: 'Agent 技能',
+      title: 'FOC Agent Skills',
+      body: 'FOC CLI 自带的两个技能：一个执行存储和支付操作，另一个搜索文档，让 Agent 在动手构建前先查阅资料。',
+      links: [
+        {
+          label: '查看代码',
+          href: 'https://github.com/FIL-Builders/foc-cli/tree/main/skills',
+          ref: 'agent-skills-tools-foc-skills-code',
+        },
+      ],
+    },
+  ],
+}
 
 export const START: StartCard[] = offHome(START_CARDS.cards)
 

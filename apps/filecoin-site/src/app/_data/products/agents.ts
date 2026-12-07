@@ -7,6 +7,7 @@ import { offHome, START_CARDS, type StartCard } from '@/data/home'
 import { CONTACT } from '@/data/links'
 
 import type { FeatureCard } from '@/components/sections/product/FeatureCards'
+import type { ToolCard } from '@/components/sections/product/ToolCards'
 
 /** The agents docs: the hero's Read Docs and every Learn More on the page go here. */
 const AGENTS_DOCS = 'https://docs.filecoin.io/core-concepts/filecoin-for-agents'
@@ -105,6 +106,63 @@ export const SKILLS = {
     },
   ],
 } as const
+
+/**
+ * "More tools for agents": open-source tools from FIL Builders, carried over from
+ * filecoin.cloud's showcase. They are not the CLI and MCP server marked "coming soon" above.
+ */
+export const TOOLS: { title: string; body: string; cards: ToolCard[] } = {
+  title: 'More tools for agents',
+  body: 'Open-source tools from FIL Builders that give an agent Filecoin storage today.',
+  cards: [
+    {
+      badge: 'CLI',
+      title: 'FOC CLI',
+      body: 'Store files on Filecoin from the terminal or from inside an agent. It handles wallets, USDFC funding, data sets and uploads, and has an MCP mode.',
+      links: [
+        {
+          label: 'View on npm',
+          href: 'https://www.npmjs.com/package/foc-cli',
+          ref: 'agent-skills-tools-foc-cli-npm',
+        },
+        {
+          label: 'View code',
+          href: 'https://github.com/FIL-Builders/foc-cli',
+          ref: 'agent-skills-tools-foc-cli-code',
+        },
+      ],
+    },
+    {
+      badge: 'MCP server',
+      title: 'FOC Storage MCP Server',
+      body: 'An MCP server that gives AI assistants Filecoin storage: upload files, manage data sets, deposit USDFC and pick providers.',
+      links: [
+        {
+          label: 'View on npm',
+          href: 'https://www.npmjs.com/package/@fil-b/foc-storage-mcp',
+          ref: 'agent-skills-tools-foc-mcp-npm',
+        },
+        {
+          label: 'View code',
+          href: 'https://github.com/FIL-Builders/foc-storage-mcp',
+          ref: 'agent-skills-tools-foc-mcp-code',
+        },
+      ],
+    },
+    {
+      badge: 'Agent skills',
+      title: 'FOC Agent Skills',
+      body: 'Two skills that ship with the FOC CLI. One runs storage and payment operations; the other searches the docs so an agent can look things up before it builds.',
+      links: [
+        {
+          label: 'View code',
+          href: 'https://github.com/FIL-Builders/foc-cli/tree/main/skills',
+          ref: 'agent-skills-tools-foc-skills-code',
+        },
+      ],
+    },
+  ],
+}
 
 /** The homepage's closing cards; "Get started" points at the homepage's two-step section. */
 export const START: StartCard[] = offHome(START_CARDS.cards)
