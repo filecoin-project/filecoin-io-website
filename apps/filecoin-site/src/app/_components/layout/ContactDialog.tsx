@@ -13,8 +13,15 @@ import FormDialog from '@/components/layout/FormDialog'
  * the sheet.
  */
 export default function ContactDialog({ locale = 'en' }: { locale?: Locale }) {
-  const { CONTACT_FORM, FIELDS, INTENT_OPTIONS, LIMITS, VOLUME_OPTIONS } =
-    copy(locale).contact
+  const {
+    CONTACT_FORM,
+    CUSTOMERS_OPTIONS,
+    FIELDS,
+    INTENT_OPTIONS,
+    LIMITS,
+    TIMING_OPTIONS,
+    VOLUME_OPTIONS,
+  } = copy(locale).contact
   return (
     <FormDialog
       locale={locale}
@@ -53,9 +60,17 @@ export default function ContactDialog({ locale = 'en' }: { locale?: Locale }) {
           ...FIELDS.company,
         },
         {
+          name: 'projectLink',
+          kind: 'text',
+          autoComplete: 'url',
+          maxLength: LIMITS.projectLink,
+          ...FIELDS.projectLink,
+        },
+        {
           name: 'intent',
           kind: 'select',
           options: INTENT_OPTIONS,
+          wide: true,
           ...FIELDS.intent,
         },
         {
@@ -71,6 +86,25 @@ export default function ContactDialog({ locale = 'en' }: { locale?: Locale }) {
           options: VOLUME_OPTIONS,
           wide: true,
           ...FIELDS.volume,
+        },
+        {
+          name: 'timing',
+          kind: 'select',
+          options: TIMING_OPTIONS,
+          ...FIELDS.timing,
+        },
+        {
+          name: 'customers',
+          kind: 'select',
+          options: CUSTOMERS_OPTIONS,
+          ...FIELDS.customers,
+        },
+        {
+          name: 'roadmap',
+          kind: 'textarea',
+          maxLength: LIMITS.roadmap,
+          wide: true,
+          ...FIELDS.roadmap,
         },
       ]}
     />

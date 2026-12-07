@@ -30,10 +30,25 @@ export const VOLUME_OPTIONS = [
   'Not sure yet',
 ] as const
 
+/** When the visitor expects to start storing: with volume and customers, how far along they are. */
+export const TIMING_OPTIONS = [
+  'Now',
+  'Within 3 months',
+  '3–6 months',
+  'More than 6 months',
+  'Not sure yet',
+] as const
+
+export const CUSTOMERS_OPTIONS = ['Yes', 'Not yet'] as const
+
 export const FIELDS = {
   fullName: { label: 'Full name', placeholder: 'Ada Lovelace' },
   email: { label: 'Work email', placeholder: 'ada@company.com' },
   company: { label: 'Company', placeholder: 'Company name' },
+  projectLink: {
+    label: 'GitHub repo or project link (optional)',
+    placeholder: 'https://github.com/your-org/your-project',
+  },
   intent: { label: 'What are you looking to do?', placeholder: 'Select one' },
   project: {
     label: 'Tell us about your project and storage needs',
@@ -44,6 +59,19 @@ export const FIELDS = {
     label: 'How much data do you expect to store in the next 12 months?',
     placeholder: 'Select one',
   },
+  timing: {
+    label: 'When will you start storing data?',
+    placeholder: 'Select one',
+  },
+  customers: {
+    label: 'Do you have paying customers today?',
+    placeholder: 'Select one',
+  },
+  roadmap: {
+    label: 'What’s on your roadmap for the next six months? (optional)',
+    placeholder:
+      'Milestones, launches, or the point where you expect to start storing data.',
+  },
 } as const
 
 /** One submission, as the dialog posts it and the sheet stores it. */
@@ -51,9 +79,14 @@ export type ContactSubmission = {
   fullName: string
   email: string
   company: string
+  /** A repository, app or demo, when they have one to show. */
+  projectLink: string
   intent: (typeof INTENT_OPTIONS)[number]
   project: string
   volume: (typeof VOLUME_OPTIONS)[number]
+  timing: (typeof TIMING_OPTIONS)[number]
+  customers: (typeof CUSTOMERS_OPTIONS)[number]
+  roadmap: string
   /** The page the form was sent from, e.g. "/pricing". */
   page: string
 }
@@ -63,6 +96,8 @@ export const LIMITS = {
   fullName: 120,
   email: 254,
   company: 120,
+  projectLink: 300,
   project: 4000,
+  roadmap: 2000,
   page: 200,
 } as const

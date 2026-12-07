@@ -110,6 +110,15 @@ up once:
    (partnership form): `.env.local` locally, and the Vercel project's
    environment variables for deployments.
 
+The contact form also asks the qualifying questions filecoin.cloud's form asked
+(a project link, when they will start storing, whether they have paying
+customers, their roadmap), so that form can redirect here. A sheet set up before
+those questions were added needs its Apps Script replaced with the current
+`Code.gs` and deployed as a new version (Deploy → Manage deployments → edit →
+new version): the script then adds the four new column headers after the
+existing ones on the next submission. Until it is redeployed the old script
+saves each row without the new answers.
+
 Without the variable, `next dev` logs each submission to the terminal and the
 form still reports success; a production build answers 503 and the form shows
 an error. Both routes share `src/app/_utils/sheet.ts`.

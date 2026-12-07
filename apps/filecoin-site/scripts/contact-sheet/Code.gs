@@ -34,9 +34,27 @@ var FORMS = {
       "Project and storage needs",
       "Data in the next 12 months",
       "Page",
+      // Added with the filecoin.cloud contact form's questions. New columns go last, so the
+      // columns of rows already in the sheet stay where they are.
+      "Project link",
+      "Ready to start storing",
+      "Paying customers today",
+      "Roadmap, next six months",
     ],
     row: function (data) {
-      return [data.fullName, data.email, data.company, data.intent, data.project, data.volume, data.page];
+      return [
+        data.fullName,
+        data.email,
+        data.company,
+        data.intent,
+        data.project,
+        data.volume,
+        data.page,
+        data.projectLink,
+        data.timing,
+        data.customers,
+        data.roadmap,
+      ];
     },
   },
   provider: {
@@ -107,6 +125,11 @@ function getSheet(form) {
     sheet.appendRow(form.headers);
     sheet.getRange(1, 1, 1, form.headers.length).setFontWeight("bold");
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < form.headers.length) {
+    // A tab from before the form gained questions: add the headers of the new columns.
+    var from = sheet.getLastColumn();
+    var added = form.headers.slice(from);
+    sheet.getRange(1, from + 1, 1, added.length).setValues([added]).setFontWeight("bold");
   }
   return sheet;
 }
