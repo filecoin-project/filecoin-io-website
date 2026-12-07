@@ -5,7 +5,7 @@
 import { PATHS } from '@/constants/paths'
 
 import { GET_STARTED as HOME_GET_STARTED, type CostBar } from '@/data/home'
-import { CONTACT, DOCS, START_BUILDING } from '@/data/links'
+import { CONTACT, DOCS, PDP_EXPLORER, START_BUILDING } from '@/data/links'
 import type { CodeExample } from '@/data/products/data-storage'
 
 import type { FeatureCard } from '@/components/sections/product/FeatureCards'
@@ -132,6 +132,42 @@ export const PRICING: {
     { label: 'Filebase', value: 15 },
     { label: 'AWS S3', value: 23 },
   ],
+}
+
+/**
+ * "Who stores your data": the providers approved for warm storage, read from the service's
+ * contracts (`_utils/warmStorageProviders.ts`). `#providers` is where filecoin.cloud's provider
+ * pages redirect to.
+ */
+export const PROVIDERS = {
+  sectionId: 'providers',
+  title: 'Who stores your data',
+  body: 'Warm storage runs on independent providers approved for the service. Each one is checked regularly to confirm it still holds your data, and anyone can look at the record.',
+  columns: {
+    id: 'ID',
+    provider: 'Provider',
+    location: 'Location',
+    version: 'Software',
+    peerId: 'Peer ID',
+    activity: 'Proofs',
+  },
+  endorsed: 'Endorsed',
+  activity: {
+    label: 'View proofs',
+    /** Read after the label by screen readers. */
+    context: (name: string) => `for ${name}, on the PDP explorer`,
+  },
+  version: { checking: 'Checking', unknown: 'Not available' },
+  count: (n: number) =>
+    `${n} approved ${n === 1 ? 'provider' : 'providers'}, read from the Filecoin network and refreshed every hour.`,
+  unavailable: {
+    body: 'The provider list could not be loaded just now.',
+    link: {
+      label: 'See the providers on the PDP explorer',
+      href: `${PDP_EXPLORER}/providers`,
+      ref: 'data-storage-providers-explorer',
+    },
+  },
 }
 
 export const CLOSING = {

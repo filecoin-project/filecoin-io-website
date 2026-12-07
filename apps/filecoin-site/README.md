@@ -140,6 +140,27 @@ Bot protection for the three form routes:
 - **Rate limit:** not in code. It is a Vercel Firewall rate-limit rule on
   `/api/contact`, `/api/partner` and `/api/provider`, per IP.
 
+### Warm Storage provider table
+
+"Who stores your data" on `/products/warm-storage` (`#providers`) lists the
+providers approved for Filecoin Warm Storage. `src/app/_utils/warmStorageProviders.ts`
+reads them on the server from the service's contracts on Filecoin mainnet
+(read-only `eth_call`s, no account or key) and caches the result for an hour;
+the page revalidates on the same interval. Provider names, descriptions and
+locations are written on-chain by the providers, so they are cleaned and cut to
+length before they are shown. If the network cannot be read, the section says
+so and links to the PDP explorer, and the build still succeeds.
+
+- **Endpoint:** Glif's public node by default; `FILECOIN_RPC_URL` overrides it.
+  Use a public or rate-limited endpoint only, never one that carries an admin
+  or write token.
+- **Addresses:** the service proxy and the endorsement set are constants in
+  that file. The proxy keeps its address across upgrades and names the provider
+  registry itself; a redeployed endorsement set needs its new address there.
+- **Software column:** each row asks its provider's public `/version` from the
+  visitor's browser when the row scrolls into view (`ProviderVersion`), without
+  cookies or a referrer. Everything else comes from the server.
+
 ### Illustrations
 
 The storage illustrations come from Figma as SVG exports, trimmed to their

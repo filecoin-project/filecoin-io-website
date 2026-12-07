@@ -124,6 +124,36 @@ export const PRICING: {
   bars: en.PRICING.bars,
 }
 
+export const PROVIDERS = {
+  sectionId: en.PROVIDERS.sectionId,
+  title: '谁在存储你的数据',
+  body: '温存储运行在经该服务批准的独立提供者之上。每个提供者都会被定期检查，以确认它仍然保存着你的数据，任何人都可以查看记录。',
+  columns: {
+    id: 'ID',
+    provider: '提供者',
+    location: '位置',
+    version: '软件版本',
+    peerId: 'Peer ID',
+    activity: '证明',
+  },
+  endorsed: '认可',
+  activity: {
+    label: '查看证明',
+    context: (name: string) => `（${name}，在 PDP 浏览器上）`,
+  },
+  version: { checking: '检查中', unknown: '暂无' },
+  count: (n: number) =>
+    `${n} 个已批准的提供者，数据读取自 Filecoin 网络，每小时更新一次。`,
+  unavailable: {
+    body: '暂时无法加载提供者列表。',
+    link: {
+      label: '在 PDP 浏览器上查看提供者',
+      href: en.PROVIDERS.unavailable.link.href,
+      ref: en.PROVIDERS.unavailable.link.ref,
+    },
+  },
+}
+
 export const CLOSING = {
   title: ['数据始终属于你，', '无论存在哪里'],
   primary: {

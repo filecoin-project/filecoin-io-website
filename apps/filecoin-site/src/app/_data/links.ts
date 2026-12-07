@@ -12,6 +12,12 @@ export const CONSOLE = 'https://pay.filecoin.cloud/console'
 /** Filecoin Drive, the web app for storing and sharing files: the Drive page's "Open Drive" buttons. */
 export const DRIVE = 'https://pin.filecoin.cloud'
 
+/**
+ * The PDP explorer for Filecoin mainnet: each storage provider's data sets and proofs. The Warm
+ * Storage page's provider table links every row to its page there.
+ */
+export const PDP_EXPLORER = 'https://pdp.filecoin.cloud/mainnet'
+
 /** Every "Store data" / "Get started" link: the storage page that lists the ways to store. */
 export const STORE = '/store-data'
 

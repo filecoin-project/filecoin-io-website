@@ -19,11 +19,15 @@ import CodeExamples from '@/components/sections/product/CodeExamples'
 import FeatureCards from '@/components/sections/product/FeatureCards'
 import OrbitStorage from '@/components/sections/product/OrbitStorage'
 import ProductHero from '@/components/sections/product/ProductHero'
+import Providers from '@/components/sections/product/Providers'
 import SectionIntro from '@/components/sections/product/SectionIntro'
 
 type WarmStoragePageProps = {
   params: Promise<UnsanitizedLocaleParams>
 }
+
+// The provider table is read from the Filecoin network: rebuild the page every hour to refresh it.
+export const revalidate = 3600
 
 export const viewport: Viewport = {
   themeColor: '#f2f2f2',
@@ -76,6 +80,7 @@ export default async function WarmStoragePage({
             </div>
           </div>
         </section>
+        <Providers id="providers-title" locale={locale} />
         <ClosingCta id="closing-title" {...CLOSING} />
       </main>
     </>
