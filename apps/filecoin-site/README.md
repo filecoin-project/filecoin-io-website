@@ -50,6 +50,10 @@ is a full page load.
   (interface text) and `links.ts` (destinations shared across pages). `seo.ts`
   gives each page's title and description, the source of its metadata,
   structured data and Cypress checks.
+- `src/app/llms.txt/route.ts` – `filecoin.io/llms.txt`, a plain-text index of
+  the site for agents: the product and getting-started pages with each page's
+  own title and description (`seo.ts`), then the docs. Add a page to its lists
+  when the site gains one.
 - `src/app/_fonts/` – Aspekta (headings, numbers and buttons, at weight 480),
   Funnel Sans (body), Funnel Display (`font-display`, loaded on demand), Geist
   and Geist Mono (interface text inside illustrations and code).
