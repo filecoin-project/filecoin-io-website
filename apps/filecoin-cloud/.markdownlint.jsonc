@@ -1,0 +1,5 @@
+{
+  "extends": "../../.markdownlint.jsonc",
+  // The Requests for Startups pages carry a front-matter `title` for metadata and an H1 for the page.
+  "MD025": { "front_matter_title": "" }
+}

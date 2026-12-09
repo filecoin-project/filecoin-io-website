@@ -4,9 +4,10 @@ This repository contains the code and content for **only** [filecoin.io](https:/
 
 ## Overview
 
-### Application
+### Applications
 
 - [filecoin-site](apps/filecoin-site): The Filecoin website, live at [filecoin.io](https://filecoin.io). Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript, TinaCMS, next-intl (`en`, `zh-cn`).
+- [filecoin-cloud](apps/filecoin-cloud): A copy of the [filecoin.cloud](https://filecoin.cloud) site from [FilOzone/filecoin-cloud](https://github.com/FilOzone/filecoin-cloud), kept as the source for moving filecoin.cloud into filecoin.io. Not deployed from this repository. See its [README](apps/filecoin-cloud/README.md).
 
 ### Packages
 

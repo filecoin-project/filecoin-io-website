@@ -1,1 +1,4 @@
 apps/filecoin-site/public/assets/data/land-110m.json
+
+# Verbatim copy of filecoin.cloud; formatted with Biome, as upstream is
+apps/filecoin-cloud
