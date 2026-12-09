@@ -1,0 +1,53 @@
+import { useMemo } from 'react'
+
+import type { ServiceProvider } from '@/schemas/provider-schema'
+import { getServiceTier, type ServiceTier } from '@/utils/service-tier'
+
+import { getYesNoFromBoolean } from '../utils/get-yes-no-from-boolean'
+
+export function useFilterOptions(data: Array<ServiceProvider>) {
+  return useMemo(() => {
+    if (data.length === 0) {
+      return {
+        location: [],
+        capacityMin: 0,
+        capacityMax: 0,
+        ipni: [],
+        serviceTier: [],
+      }
+    }
+
+    const location = new Set<string>()
+    const ipni = new Set<string>()
+    const serviceTier = new Set<ServiceTier>()
+
+    let capacityMin = Infinity
+    let capacityMax = -Infinity
+
+    for (const provider of data) {
+      location.add(provider.location)
+      ipni.add(getYesNoFromBoolean(provider.ipniIpfs))
+      serviceTier.add(getServiceTier(provider.isActive, provider.isApproved))
+
+      if (provider.capacityTb) {
+        const cap = Number(provider.capacityTb)
+        capacityMin = Math.min(capacityMin, cap)
+        capacityMax = Math.max(capacityMax, cap)
+      }
+    }
+
+    const noMinCapacityFound = capacityMin === Infinity
+    if (noMinCapacityFound) capacityMin = 0
+
+    const noMaxCapacityFound = capacityMax === -Infinity
+    if (noMaxCapacityFound) capacityMax = 0
+
+    return {
+      location: Array.from(location).sort(),
+      capacityMin,
+      capacityMax,
+      ipni: Array.from(ipni).sort(),
+      serviceTier: Array.from(serviceTier).sort((a, b) => b - a),
+    } as const
+  }, [data])
+}

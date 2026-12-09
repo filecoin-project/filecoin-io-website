@@ -1,0 +1,62 @@
+'use client'
+
+import { Button } from '@filecoin-foundation/ui-filecoin/Button'
+import { LoadingStateCard } from '@filecoin-foundation/ui-filecoin/LoadingStateCard'
+import { PageSection } from '@filecoin-foundation/ui-filecoin/PageSection'
+import { SectionContent } from '@filecoin-foundation/ui-filecoin/SectionContent'
+import { GithubLogoIcon } from '@phosphor-icons/react'
+
+import { BecomeProviderSection } from '@/components/BecomeProviderSection'
+import { Navigation } from '@/components/Navigation/Navigation'
+import { ProvidersEmptyLoadingState } from '@/components/ProvidersEmptyLoadingState'
+import { ProvidersLoadingError } from '@/components/ProvidersLoadingError'
+
+import { FOC_URLS } from '@/constants/site-metadata'
+
+import { ServiceProvidersTable } from './ServiceProvidersTable'
+import { useServiceProviders } from '../hooks/use-service-providers'
+
+export function ServiceProvidersClient() {
+  const { data: providers, isLoading, error, refetch } = useServiceProviders()
+
+  return (
+    <>
+      <Navigation backgroundVariant="light" />
+      <PageSection backgroundVariant="light">
+        <SectionContent
+          ctaPosition="inline"
+          headingTag="h1"
+          title="Service Providers"
+          description="Explore registered service providers offering verifiable storage and data services on Filecoin Onchain Cloud."
+          cta={
+            <Button
+              href={FOC_URLS.filecoinCloud.repository}
+              variant="ghost"
+              icon={GithubLogoIcon}
+            >
+              View GitHub repository
+            </Button>
+          }
+        >
+          <div className="flex flex-col gap-6">
+            {isLoading && <LoadingStateCard message="Loading providers..." />}
+
+            {error && (
+              <ProvidersLoadingError message={error.message} retry={refetch} />
+            )}
+
+            {providers && providers.length > 0 && (
+              <ServiceProvidersTable data={providers} />
+            )}
+
+            {providers && providers.length === 0 && !isLoading && (
+              <ProvidersEmptyLoadingState />
+            )}
+          </div>
+        </SectionContent>
+      </PageSection>
+
+      <BecomeProviderSection />
+    </>
+  )
+}
