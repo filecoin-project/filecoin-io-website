@@ -56,7 +56,7 @@ export const USES: { title: string; cards: FeatureCard[] } = {
       body: '切换模型或交接给队友？让 Agent 的上下文保持完整，随时随地都能接着用。',
       link: {
         label: '了解更多',
-        href: 'https://github.com/FIL-Builders/filecoin-clawdi',
+        href: 'https://github.com/filecoin-project/filecoin-skills/tree/main/skills/session-share',
         ref: 'agent-skills-share-sessions',
       },
     },
