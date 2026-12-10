@@ -65,7 +65,7 @@ export const USES: { title: string; cards: FeatureCard[] } = {
       body: 'Switching models or handing over to a teammate? Keep your agent’s context intact and easy to pick up anywhere.',
       link: {
         label: 'Learn More',
-        href: 'https://github.com/FIL-Builders/filecoin-clawdi',
+        href: 'https://github.com/filecoin-project/filecoin-skills/tree/main/skills/session-share',
         ref: 'agent-skills-share-sessions',
       },
     },
