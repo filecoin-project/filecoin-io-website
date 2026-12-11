@@ -92,7 +92,7 @@ The following table lists Filecoin’s current cryptographic building blocks, ho
 
 **Signatures:** Evaluating ML-DSA-65 (FIPS 204) and hash-based SLH-DSA (FIPS 205) for accounts, smart contracts and blocks. SNARK aggregation costs and whether to support multiple address types are open questions. A quantum-resistant, zero-knowledge-based migration path from key seeds will allow legacy accounts to migrate to quantum-safe keys even after legacy signatures are disabled.
 
-**Peer-to-peer communication:** Hybrid X25519 + ML-KEM-768 (FIPS 203) between nodes. Lotus already supports it on QUIC and TLS connections with up-to-date peers, which protects that traffic from anyone who records it now to decrypt later. A hybrid version of libp2p’s Noise handshake, the default for TCP, has been proposed in the libp2p spec.
+**Peer-to-peer communication:** Hybrid X25519 + ML-KEM-768 (FIPS 203) between nodes. Lotus already supports it on QUIC and TLS connections with up-to-date peers, which protects that traffic from anyone who records it now to decrypt later. A hybrid version of libp2p’s Noise handshake, the default for TCP, has been proposed in the [libp2p spec](https://github.com/libp2p/specs/pull/727).
 
 **Hashing:** Filecoin uses BLAKE2b-256 for chain CIDs and truncated SHA-256 for piece and unsealed sector commitments (CommP and CommD). These are all considered quantum safe today. New proof versions can use a different hash if needed.
 
