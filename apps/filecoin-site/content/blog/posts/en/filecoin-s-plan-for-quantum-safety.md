@@ -88,13 +88,19 @@ The following table lists Filecoin’s current cryptographic building blocks, ho
 
 ### Post-quantum cryptographic designs
 
-- **Industry context:** In August 2024, NIST finalized its first post-quantum standards: ML-KEM (FIPS 203) for key exchange, and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for digital signatures. NIST’s transition plan (IR 8547) would disallow elliptic-curve signatures after 2035. We are also evaluating hash-based signatures, including SLH-DSA and the schemes Ethereum Foundation is developing, such as LeanXMSS. They rely only on hash functions, and some are designed to be aggregated with STARK proofs.
-- **Signatures:** Evaluating ML-DSA-65 (FIPS 204) and hash-based SLH-DSA (FIPS 205) for accounts, smart contracts and blocks. SNARK aggregation costs and whether to support multiple address types are open questions. A quantum-resistant, zero-knowledge-based migration path from key seeds will allow legacy accounts to migrate to quantum-safe keys even after legacy signatures are disabled.
-- **Peer-to-peer communication:** Hybrid X25519 + ML-KEM-768 (FIPS 203) between nodes. Lotus already supports it on QUIC and TLS connections with up-to-date peers, which protects that traffic from anyone who records it now to decrypt later. A hybrid version of libp2p’s Noise handshake, the default for TCP, has been proposed in the libp2p spec.
-- **Hashing:** Filecoin uses BLAKE2b-256 for chain CIDs and truncated SHA-256 for piece and unsealed sector commitments (CommP and CommD). These are all considered quantum safe today. New proof versions can use a different hash if needed.
-- **Storage proofs:** Transparent hash-based proofs of the kind used in STARKs. They need no trusted setup and no elliptic curves, pairings or lattices. The only cryptographic primitive is a hash function.
-- **Leader election and randomness:** Hash-based designs, in prototype. Each block producer commits in advance to a secret for every epoch. A winning ticket carries a short proof that anyone can check with a few hashes. For randomness, the leading option is a Filecoin-native hash-chain beacon that combines SHAKE256 and SHA-256, now in prototype. Adopting an alternative post-quantum randomness source is also under consideration.
-- **Client-side encryption:** Filecoin stores what clients send and doesn’t encrypt it. Tools that encrypt before upload should use AES-256 and wrap keys with hybrid ML-KEM.
+**Industry context:** In August 2024, NIST finalized its first post-quantum standards: ML-KEM (FIPS 203) for key exchange, and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for digital signatures. NIST’s transition plan (IR 8547) would disallow elliptic-curve signatures after 2035. We are also evaluating hash-based signatures, including SLH-DSA and the schemes Ethereum Foundation is developing, such as LeanXMSS. They rely only on hash functions, and some are designed to be aggregated with STARK proofs.
+
+**Signatures:** Evaluating ML-DSA-65 (FIPS 204) and hash-based SLH-DSA (FIPS 205) for accounts, smart contracts and blocks. SNARK aggregation costs and whether to support multiple address types are open questions. A quantum-resistant, zero-knowledge-based migration path from key seeds will allow legacy accounts to migrate to quantum-safe keys even after legacy signatures are disabled.
+
+**Peer-to-peer communication:** Hybrid X25519 + ML-KEM-768 (FIPS 203) between nodes. Lotus already supports it on QUIC and TLS connections with up-to-date peers, which protects that traffic from anyone who records it now to decrypt later. A hybrid version of libp2p’s Noise handshake, the default for TCP, has been proposed in the libp2p spec.
+
+**Hashing:** Filecoin uses BLAKE2b-256 for chain CIDs and truncated SHA-256 for piece and unsealed sector commitments (CommP and CommD). These are all considered quantum safe today. New proof versions can use a different hash if needed.
+
+**Storage proofs:** Transparent hash-based proofs of the kind used in STARKs. They need no trusted setup and no elliptic curves, pairings or lattices. The only cryptographic primitive is a hash function.
+
+**Leader election and randomness:** Hash-based designs, in prototype. Each block producer commits in advance to a secret for every epoch. A winning ticket carries a short proof that anyone can check with a few hashes. For randomness, the leading option is a Filecoin-native hash-chain beacon that combines SHAKE256 and SHA-256, now in prototype. Adopting an alternative post-quantum randomness source is also under consideration.
+
+**Client-side encryption:** Filecoin stores what clients send and doesn’t encrypt it. Tools that encrypt before upload should use AES-256 and wrap keys with hybrid ML-KEM.
 
 Most of the migration is standard. Two areas, leader election and storage proofs, contain challenges unique to Filecoin that require a more intentional design process. Today, they rely on properties of BLS and pairings: combining many signatures into one, using signatures as a source of randomness, and keeping proofs small. For these, we are building hash-based alternatives. Ethereum is aggregating hash-based validator signatures with STARK proofs, and we are evaluating that approach for Filecoin. Storage proofs at Filecoin’s scale are specific to Filecoin, so Filecoin researchers are leading that part.
 
