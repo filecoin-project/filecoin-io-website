@@ -19,7 +19,7 @@ title: "Filecoin’s Plan for Quantum Safety"
 _template: blog_detail
 ---
 
-The Filecoin network is accelerating its transition to quantum-safe security in 2027, building on work that core developers began in June 2026. We will share a roadmap for the phased migration in January 2027. Recent advisories from the NSA and other national security agencies have reinforced the urgency of this work, citing advances in quantum computing and AI-assisted cryptanalysis.
+The Filecoin network is accelerating its transition to quantum-safe security in 2027, building on work that core developers began in June 2026. We will share a roadmap for the phased migration in January 2027. Recent advisories from the [NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) and other national security agencies have reinforced the urgency of this work, citing advances in quantum computing and AI-assisted cryptanalysis.
 
 Over the past six months, Filecoin researchers and engineers have assessed and prioritized addressing quantum-vulnerable cryptography across the stack, introduced post-quantum protections for network communications, designed solutions to protect holders’ assets, and developed prototypes for quantum-resistant storage proofs and block production.
 
