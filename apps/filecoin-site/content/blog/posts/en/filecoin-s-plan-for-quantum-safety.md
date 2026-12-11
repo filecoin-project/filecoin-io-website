@@ -104,17 +104,21 @@ The following table lists Filecoin’s current cryptographic building blocks, ho
 
 Most of the migration is standard. Two areas, leader election and storage proofs, contain challenges unique to Filecoin that require a more intentional design process. Today, they rely on properties of BLS and pairings: combining many signatures into one, using signatures as a source of randomness, and keeping proofs small. For these, we are building hash-based alternatives. Ethereum is aggregating hash-based validator signatures with STARK proofs, and we are evaluating that approach for Filecoin. Storage proofs at Filecoin’s scale are specific to Filecoin, so Filecoin researchers are leading that part.
 
-## Principles guiding the transition
+### Principles guiding the transition
 
-- **Hardened dependencies.** Prioritize well-established, well-maintained and standardized cryptographic algorithms and dependencies where they meet Filecoin’s requirements, including quantum-safe hash functions and NIST-standardized algorithms.
-- **Proof agility.** Maintain versioned proof types (already standard) so that new sectors can adopt new proof systems as soon as they are ready.
-- **Cryptographic adaptability.** Use new account types and versioned proofs to enable adoption of stronger parameters or alternative cryptographic schemes through standard network upgrades as security guidance evolves.
-- **Phased adoption.** Enable users and operators to adopt post-quantum keys before migration becomes mandatory, with ample notice ahead of any deadlines.
-- **No user left behind.** Ensure the migration includes a path for funds and storage providers that have not yet transitioned. Define when legacy account types will be retired and how funds in dormant or unmigrated accounts will be protected if a practical quantum attack becomes possible.
+**Hardened dependencies.** Prioritize well-established, well-maintained and standardized cryptographic algorithms and dependencies where they meet Filecoin’s requirements, including quantum-safe hash functions and NIST-standardized algorithms.
+
+**Proof agility.** Maintain versioned proof types (already standard) so that new sectors can adopt new proof systems as soon as they are ready.
+
+**Cryptographic adaptability.** Use new account types and versioned proofs to enable adoption of stronger parameters or alternative cryptographic schemes through standard network upgrades as security guidance evolves.
+
+**Phased adoption.** Enable users and operators to adopt post-quantum keys before migration becomes mandatory, with ample notice ahead of any deadlines.
+
+**No user left behind.** Ensure the migration includes a path for funds and storage providers that have not yet transitioned. Define when legacy account types will be retired and how funds in dormant or unmigrated accounts will be protected if a practical quantum attack becomes possible.
 
 ## How the Filecoin ecosystem will deliver the transition
 
-The Filecoin Post-Quantum Migration Team is leading this transition, bringing together researchers and engineers from FilOz, ChainSafe (Forest), the drand team, Filecoin Foundation and other expert contributors from across the ecosystem.
+The **Filecoin Post-Quantum Migration Team** is leading this transition, bringing together researchers and engineers from FilOz, ChainSafe (Forest), the drand team, Filecoin Foundation and other expert contributors from across the ecosystem.
 
 The Migration Team’s role is to:
 
@@ -130,13 +134,22 @@ Each upgrade will go through an independent cryptographic review before it compl
 
 ## What this means for you
 
-- **FIL holders:** No action is required today. Before post-quantum accounts become available, holders who want extra protection can keep funds in a Safe smart wallet and replace its signer with a fresh key in the same transaction each time they spend. More guidance on account migration will be communicated during phase one.
-- **Storage providers:** No action is required today. Expect to migrate owner and worker keys in Phase 1 and adopt new proof types in Phase 2. Both transitions will come with advance notice. A design goal for the new proofs is to keep costs comparable to current levels.
-- **Storage clients:** Encrypt sensitive data before uploading it, as you would with any public storage system. AES-256 is considered safe against quantum attacks. If keys are transmitted over a network, use hybrid ML-KEM key exchange.
-- **FEVM developers:** Avoid hard-coding signature sizes or types. An ML-DSA-65 signature is 3,309 bytes and its public key is 1,952 bytes. If a contract will hold funds for years, make its signature verification upgradeable so it can transition away from ecrecover and P-256.
-- **Exchanges, custodians and wallet providers:** Contact the Post-Quantum Migration Team by joining the [#fil-implementers Slack channel](https://filecoinproject.slack.com/archives/C05P37R9KQD). Early support will enable holders to migrate as soon as post-quantum accounts become available. Hardware wallets will also need to support ML-DSA.
-- **Everyone:** We will publish official migration guidance on [filecoin.io/blog](https://filecoin.io/blog) first. No legitimate migration will require you to share your seed phrase or send funds to an address provided through an unsolicited message.
+**FIL holders:** No action is required today. Before post-quantum accounts become available, holders who want extra protection can keep funds in a Safe smart wallet and replace its signer with a fresh key in the same transaction each time they spend. More guidance on account migration will be communicated during phase one.
+
+**Storage providers:** No action is required today. Expect to migrate owner and worker keys in Phase 1 and adopt new proof types in Phase 2. Both transitions will come with advance notice. A design goal for the new proofs is to keep costs comparable to current levels.
+
+**Storage clients:** Encrypt sensitive data before uploading it, as you would with any public storage system. AES-256 is considered safe against quantum attacks. If keys are transmitted over a network, use hybrid ML-KEM key exchange.
+
+**FEVM developers:** Avoid hard-coding signature sizes or types. An ML-DSA-65 signature is 3,309 bytes and its public key is 1,952 bytes. If a contract will hold funds for years, make its signature verification upgradeable so it can transition away from ecrecover and P-256.
+
+**Exchanges, custodians and wallet providers:** Contact the Post-Quantum Migration Team by joining the #fil-implementers Slack channel. Early support will enable holders to migrate as soon as post-quantum accounts become available. Hardware wallets will also need to support ML-DSA.
+
+**Everyone:** We will publish official migration guidance on [filecoin.io/blog](https://filecoin.io/blog) first. No legitimate migration will require you to share your seed phrase or send funds to an address provided through an unsolicited message.
 
 ## Get involved
 
-Follow progress on the [Filecoin blog](https://filecoin.io/blog), join the [Filecoin Post Quantum Computing Transition FIP discussion](https://github.com/filecoin-project/FIPs/discussions/1331) on GitHub, or contact the migration team in the [#fil-implementers Slack channel](https://filecoinproject.slack.com/archives/C05P37R9KQD).
+Follow progress on the Filecoin blog, join the Filecoin Post Quantum Computing Transition FIP discussion on GitHub, or contact the migration team in the #fil-implementers Slack channel.
+
+- Filecoin blog: [https://filecoin.io/blog](https://filecoin.io/blog)
+- Filecoin Post Quantum Computing Transition discussion: [https://github.com/filecoin-project/FIPs/discussions/1331](https://github.com/filecoin-project/FIPs/discussions/1331)
+- #fil-implementers Slack channel: [https://filecoinproject.slack.com/archives/C05P37R9KQD](https://filecoinproject.slack.com/archives/C05P37R9KQD)
