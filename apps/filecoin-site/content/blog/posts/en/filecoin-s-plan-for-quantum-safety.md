@@ -46,15 +46,15 @@ Filecoin is post-quantum ready when no part of the network depends on cryptograp
 
 Filecoin commits to being fully quantum safe by the end of 2027. We plan to publish the full roadmap in January specifying target milestones and will focus on delivering across three phases:
 
-### Phase 1: Post-quantum accounts and signatures · Early 2027
+**Phase 1: Post-quantum accounts and signatures · Early 2027**
 
 In early Q1 (without requiring a network upgrade), we plan to publish quantum-resistant checkpoints of finalized blocks and offer an opt-in FEVM vault. The full phase 1 upgrade plan includes post-quantum accounts, a signature verification precompile for contracts and smart wallets, post-quantum block signatures alongside BLS, and a key upgrade path for storage providers. We also plan to start running the hash-based election ticket and randomness beacon in shadow mode on mainnet.
 
-### Phase 2: Hash-based consensus and storage proofs · Late 2027
+**Phase 2: Hash-based consensus and storage proofs · Late 2027**
 
 Once testing supports the transition, we plan to switch to hash-based leader election and a post-quantum randomness source. Filecoin researchers are developing hash-based storage proofs, with plans to introduce them for new sectors through existing proof versioning as they become ready.
 
-### Phase 3: Legacy signature retirement · End of 2027
+**Phase 3: Legacy signature retirement · End of 2027**
 
 We plan to retire legacy signature schemes and key types once a safe migration path is in place. One option under evaluation uses a quantum-safe zero-knowledge proof to let holders show they know the seed used to derive their classical keys. The retirement policy will address dormant and unmigrated accounts.
 
