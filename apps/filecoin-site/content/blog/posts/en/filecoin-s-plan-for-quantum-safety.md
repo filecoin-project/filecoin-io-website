@@ -74,4 +74,14 @@ Since June 2026, Filecoin core developers and researchers have:
 
 The following table lists Filecoin’s current cryptographic building blocks, how they are used, and the planned migration strategy.
 
-<!-- TABLE AND REMAINING SECTIONS PENDING -->
+| Component | Current cryptography | Migration strategy |
+| --- | --- | --- |
+| **Accounts (f1, f3, f410)** | secp256k1 (f1 addresses), BLS12-381 (f3 addresses), and Ethereum-style secp256k1 for FEVM (f4 addresses). | Introduce new accounts that pair classical and post-quantum signatures (e.g. ML-DSA). To keep blocks compact, evaluate aggregation costs for hash-based leanSPHINCS and NIST-standardized options. An opt-in FEVM vault will allow holders to protect funds before the network upgrade. |
+| **Smart contracts (FEVM)** | ecrecover, P-256 verification for passkeys (FIP-0113), and BN254 and BLS12-381 pairing precompiles (FIP-0105) for on-chain signature and proof verification. | Introduce a precompile for cost-efficient verification of post-quantum signatures (e.g. ML-DSA) by contracts and smart wallets. Contracts that rely on BN254 or BLS12-381 pairings will need hash-based replacements, with migration guidance provided in the roadmap. |
+| **Block signatures** | BLS signatures from storage provider worker keys. | Introduce block signatures that combine BLS with a post-quantum scheme, alongside a key upgrade path for storage providers. Hash-based and lattice-based schemes, such as ML-DSA, are currently under evaluation. |
+| **Chain history** | BLS-signed blocks. | Publish checkpoints of finalized chain history that nodes can verify without relying on elliptic-curve cryptography. |
+| **Peer-to-peer networking** | libp2p with X25519 and Ed25519. | Lotus and Forest already support hybrid ML-KEM key exchange on QUIC and TLS. A hybrid Noise handshake and post-quantum peer IDs are progressing through the libp2p specification process. |
+| **Leader election** | BLS signatures used as a verifiable random function. | Introduce a hash-based election ticket, currently in prototype. |
+| **Randomness beacon** | drand BLS threshold signatures. | Transition Filecoin to a post-quantum randomness source. Options include a Filecoin-native hash-based beacon, currently in prototype, or adopting an alternative randomness source. |
+| **Storage proofs (PoRep, WindowPoSt, WinningPoSt)** | Groth16 zk-SNARKs over BLS12-381. | Transition to hash-based proof systems of the kind used in STARKs. Several systems are under evaluation, including SumCheck + WHIR constructions. |
+| **Data commitments (CommP, CommD), Merkle trees, PDP** | Hash functions (SHA-256, Poseidon). | Already hash-based. New proof versions can adopt alternative hash functions if needed. |
