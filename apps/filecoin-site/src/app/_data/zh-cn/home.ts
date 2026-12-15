@@ -52,7 +52,7 @@ export const COST_COMPARISON: {
 } = {
   title: '同样的花费，存储 4.6 倍的数据',
   body: 'Filecoin 让你快速存储更多数据，无需担心成本。',
-  axisLabel: '每 100 美元可存储的数据（TB）',
+  axisLabel: '每 100 美元可存储的数据（TiB）',
   max: en.COST_COMPARISON.max,
   step: en.COST_COMPARISON.step,
   bars: en.COST_COMPARISON.bars,
@@ -98,7 +98,7 @@ export const STORAGE_USE_CASES: {
     },
     {
       id: 'enterprise',
-      title: '企业级',
+      title: 'S3 兼容',
       body: '来自 Fil One 的 S3 兼容对象存储。使用你已有的 S3 SDK 和 CLI，支持客户端加密和访问控制。',
       href: 'https://fil.one',
       ref: 'home-use-case-enterprise',

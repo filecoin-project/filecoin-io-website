@@ -19,15 +19,15 @@ export default function CostChart({
   max,
   step,
   axisLabel,
-  unit = 'TB',
-  valueHeading = 'TB per $100',
+  unit = 'TiB',
+  valueHeading = 'TiB per $100',
   providerLabel = 'Provider',
 }: {
   bars: CostBar[]
   max: number
   step: number
   axisLabel: string
-  /** Read after each value in the screen reader summary, e.g. "TB". */
+  /** Read after each value in the screen reader summary, e.g. "TiB". */
   unit?: string
   /** Column heading for the values in the screen reader table. */
   valueHeading?: string

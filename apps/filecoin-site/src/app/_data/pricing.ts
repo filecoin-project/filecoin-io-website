@@ -4,7 +4,7 @@
 import { PATHS } from '@/constants/paths'
 
 import { offHome, START_CARDS, type StartCard } from '@/data/home'
-import { CONTACT, STORE } from '@/data/links'
+import { CONTACT, DOCS, STORE } from '@/data/links'
 
 export const PATH = PATHS.PRICING.path
 export const TITLE = 'Pricing'
@@ -36,7 +36,13 @@ export type Offer = {
 export const WARM_STORAGE: Offer = {
   name: 'Filecoin Warm Storage',
   body: 'For files you read and write often.',
-  price: { from: 'From', amount: '$2.50', unit: 'per TB per month' },
+  // $2.50 per TiB per month for each copy; the price leads with the default of two copies.
+  price: {
+    from: 'Two copies',
+    amount: '$5.00',
+    unit: 'per TiB per month',
+    note: 'Or $2.50 per TiB per month for a single copy.',
+  },
   bestFor: 'Apps, datasets and media libraries in daily use',
   features: [
     'Upload and fetch files with a few lines of code',
@@ -45,7 +51,7 @@ export const WARM_STORAGE: Offer = {
   ],
   cta: {
     label: 'Get started',
-    href: 'https://filecoin.cloud/',
+    href: DOCS,
     ref: 'pricing-warm-get-started',
   },
 }
@@ -54,8 +60,9 @@ export const ARCHIVAL_STORAGE: Offer = {
   name: 'Filecoin Archival Storage',
   body: 'Keep your data secure with an affordable, independent layer of storage redundancy.',
   // Confirm with MPG before launch: the old site said $4, Slack said $2, possibly with two
-  // copies required. $2 with two copies is used here until it is confirmed.
-  price: { from: 'From', amount: '$2.00', unit: 'per TB per month' },
+  // copies required. $2 per TB with two copies is used here until it is confirmed, shown per
+  // TiB ($2.00 × 1.0995 = $2.20).
+  price: { from: 'From', amount: '$2.20', unit: 'per TiB per month' },
   bestFor:
     'Long-term backups, disaster recovery, media archives, and static or infrequently accessed data.',
   features: [
@@ -70,13 +77,16 @@ export const ARCHIVAL_STORAGE: Offer = {
 }
 
 export const ENTERPRISE_STORAGE: Offer = {
-  name: 'Fil One Enterprise Storage',
+  name: 'Fil One S3-Compatible Object Storage',
   body: 'For teams that already use Amazon S3 tools.',
-  // Fil One's published list price (fil.one/pricing, checked 12 October 2026).
+  // Fil One's published list price is $5.99 per TB (1 TB = 1,000 GB; filone.com/pricing,
+  // checked 15 December 2026), shown per TiB ($5.99 × 1.0995 = $6.59). The note keeps the
+  // figure visitors will see on Fil One's own page.
   price: {
     from: 'Flat rate',
-    amount: '$5.99',
-    unit: 'per TB per month',
+    amount: '$6.59',
+    unit: 'per TiB per month',
+    note: '$5.99 per TB, as listed on Fil One.',
   },
   bestFor: 'Companies moving storage they already run on S3',
   features: [
@@ -96,7 +106,7 @@ export const ENTERPRISE_STORAGE: Offer = {
 export const HERO_PLANS = [
   { label: 'Warm', offer: WARM_STORAGE },
   { label: 'Archival', offer: ARCHIVAL_STORAGE },
-  { label: 'Enterprise', offer: ENTERPRISE_STORAGE },
+  { label: 'S3-compatible', offer: ENTERPRISE_STORAGE },
 ].map(({ label, offer: { price } }) => ({
   label,
   from: price.from,
@@ -106,7 +116,7 @@ export const HERO_PLANS = [
 
 export const PLANS: { title: string; body: string; offers: Offer[] } = {
   title: 'Three ways to store on Filecoin',
-  body: 'Warm storage for data you use often, archival storage for data you keep, and enterprise storage if you already work with S3.',
+  body: 'Warm storage for data you use often, archival storage for data you keep, and S3-compatible object storage if you already work with S3.',
   offers: [WARM_STORAGE, ARCHIVAL_STORAGE, ENTERPRISE_STORAGE],
 }
 
