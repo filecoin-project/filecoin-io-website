@@ -80,13 +80,13 @@ export const ENTERPRISE_STORAGE: Offer = {
   name: 'Fil One S3-Compatible Object Storage',
   body: 'For teams that already use Amazon S3 tools.',
   // Fil One's published list price is $5.99 per TB (1 TB = 1,000 GB; filone.com/pricing,
-  // checked 15 December 2026), shown per TiB ($5.99 × 1.0995 = $6.59). The note keeps the
-  // figure visitors will see on Fil One's own page.
+  // checked 15 December 2026). It stays in TB, matching Fil One's own page, until Fil One
+  // decides whether to price in TiB; the note converts it ($5.99 × 1.0995 = $6.59).
   price: {
     from: 'Flat rate',
-    amount: '$6.59',
-    unit: 'per TiB per month',
-    note: '$5.99 per TB, as listed on Fil One.',
+    amount: '$5.99',
+    unit: 'per TB per month',
+    note: 'That’s $6.59 per TiB per month.',
   },
   bestFor: 'Companies moving storage they already run on S3',
   features: [

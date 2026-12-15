@@ -61,9 +61,9 @@ export const ENTERPRISE_STORAGE: Offer = {
   body: '适合已在使用 Amazon S3 工具的团队。',
   price: {
     from: '固定价格',
-    amount: '$6.59',
-    unit: '每 TiB 每月',
-    note: 'Fil One 官网标价为每 TB $5.99。',
+    amount: '$5.99',
+    unit: '每 TB 每月',
+    note: '折合每 TiB 每月 $6.59。',
   },
   bestFor: '把现有 S3 存储迁移过来的公司',
   features: [

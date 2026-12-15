@@ -3,7 +3,7 @@
  * cost."
  *
  * A white plan card steps through the ways to store on Filecoin (Warm, Archival, S3-compatible),
- * its price rolling to each plan's rate per TiB per month. Each time, the data leaves the card as three
+ * its price rolling to each plan's monthly rate. Each time, the data leaves the card as three
  * blue copies, one to each of three independent providers, which tick as their copy lands.
  *
  * A native Web Component (Shadow DOM, no dependencies). It fills its container's width at a
@@ -59,8 +59,8 @@ const DEFAULT_PLANS: Plan[] = [
   {
     label: 'S3-compatible',
     from: 'Flat rate',
-    amount: '$6.59',
-    unit: 'per TiB per month',
+    amount: '$5.99',
+    unit: 'per TB per month',
   },
 ]
 
@@ -208,7 +208,7 @@ export class FilPlanSwitch extends HTMLElement {
     if (!this.hasAttribute('aria-label')) {
       this.setAttribute(
         'aria-label',
-        'A storage plan card stepping through Warm, Archival and S3-compatible prices per TiB per month, with copies of the data going to three independent providers',
+        'A storage plan card stepping through Warm, Archival and S3-compatible monthly prices, with copies of the data going to three independent providers',
       )
     }
     this.build()
