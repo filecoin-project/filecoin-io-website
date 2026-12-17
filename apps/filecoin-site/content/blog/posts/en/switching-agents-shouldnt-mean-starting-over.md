@@ -86,4 +86,4 @@ npx skills add filecoin-project/filecoin-skills --skill session-share
 
 Saving a session needs Node 24+, the filecoin-pin tool and a funded wallet: a little FIL for gas and about 5 USDFC (a stablecoin used to pay for storage on Filecoin) for storage. Each save is paid storage; making a link for a save you already have costs nothing.
 
-Full setup details, options and limits are in the [session-share README](https://github.com/filecoin-project/filecoin-skills/blob/main/skills/session-share/README.md). session-share is an early release and still evolving, so [tell us what works and what doesn't](https://github.com/filecoin-project/filecoin-skills/issues).
+Full setup details, options and limits are in the [session-share README](https://github.com/filecoin-project/filecoin-skills/blob/main/skills/session-share/README.md). session-share is an early release and still evolving, so tell us what works and what doesn't via [GitHub issues](https://github.com/filecoin-project/filecoin-skills/issues).
