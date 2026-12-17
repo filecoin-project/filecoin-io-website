@@ -1,6 +1,10 @@
 ---
 title: "Switching Agents Shouldn't Mean Starting Over: New Session-Share Filecoin Skill"
 draft: false
+share_image: /uploads/blog-session-share-launch.webp
+image:
+  url: /uploads/blog-session-share-launch.webp
+  alt: A ring-shaped space station above Earth, linked to the planet by a long lit tether
 excerpt: Your agent's work shouldn't be stuck in one tool or on one laptop. With session-share, your agent saves its session to Filecoin privately for the next agent.
 date: 2026-12-16T12:00:00.000Z
 categories:
