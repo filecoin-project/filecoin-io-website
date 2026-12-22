@@ -25,12 +25,7 @@ export const HERO = {
 export const WARM_STORAGE: Offer = {
   name: 'Filecoin 温存储',
   body: '适合经常读写的文件。',
-  price: {
-    from: '两份副本',
-    amount: '$5.00',
-    unit: '每 TiB 每月',
-    note: '单份副本为每 TiB 每月 $2.50。',
-  },
+  price: { from: '两份副本', amount: '$5.00', unit: '每 TB 每月' },
   bestFor: '日常使用的应用、数据集和媒体库',
   features: [
     '几行代码即可上传和获取文件',
@@ -47,7 +42,7 @@ export const WARM_STORAGE: Offer = {
 export const ARCHIVAL_STORAGE: Offer = {
   name: 'Filecoin 归档存储',
   body: '以经济实惠、独立的冗余存储层，保障你的数据安全。',
-  price: { from: '起价', amount: '$2.20', unit: '每 TiB 每月' },
+  price: { from: '起价', amount: '$2.00', unit: '每 TB 每月' },
   bestFor: '长期备份、灾难恢复、媒体档案，以及静态或不常访问的数据。',
   features: [
     '从 TB 级扩展到 PB 级的空间',
@@ -59,12 +54,7 @@ export const ARCHIVAL_STORAGE: Offer = {
 export const ENTERPRISE_STORAGE: Offer = {
   name: 'Fil One S3 兼容对象存储',
   body: '适合已在使用 Amazon S3 工具的团队。',
-  price: {
-    from: '固定价格',
-    amount: '$5.99',
-    unit: '每 TB 每月',
-    note: '折合每 TiB 每月 $6.59。',
-  },
+  price: { from: '固定价格', amount: '$5.99', unit: '每 TB 每月' },
   bestFor: '把现有 S3 存储迁移过来的公司',
   features: [
     '兼容你已在使用的 S3 工具和库',

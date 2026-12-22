@@ -48,13 +48,13 @@ const DEFAULT_PLANS: Plan[] = [
     label: 'Warm',
     from: 'Two copies',
     amount: '$5.00',
-    unit: 'per TiB per month',
+    unit: 'per TB per month',
   },
   {
     label: 'Archival',
     from: 'From',
-    amount: '$2.20',
-    unit: 'per TiB per month',
+    amount: '$2.00',
+    unit: 'per TB per month',
   },
   {
     label: 'S3-compatible',

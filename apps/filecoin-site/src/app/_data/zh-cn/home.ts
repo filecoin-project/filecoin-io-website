@@ -50,9 +50,9 @@ export const COST_COMPARISON: {
   step: number
   bars: CostBar[]
 } = {
-  title: '同样的花费，存储 4.6 倍的数据',
+  title: '同样的花费，存储 4.3 倍的数据',
   body: 'Filecoin 让你快速存储更多数据，无需担心成本。',
-  axisLabel: '每 100 美元可存储的数据（TiB）',
+  axisLabel: '每 100 美元可存储的数据（TB）',
   max: en.COST_COMPARISON.max,
   step: en.COST_COMPARISON.step,
   bars: en.COST_COMPARISON.bars,

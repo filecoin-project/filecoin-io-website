@@ -81,19 +81,18 @@ export const PRICING: {
 } = {
   title: '3X cheaper than the other pinning services',
   body: 'Filecoin storage costs less than a third of what pinning providers charge for the same pinned data.',
-  axisLabel: '$ per TiB / month',
-  unit: 'dollars per TiB per month',
-  valueHeading: '$ per TiB per month',
-  max: 80,
+  axisLabel: '$ per TB / month',
+  unit: 'dollars per TB per month',
+  valueHeading: '$ per TB per month',
+  max: 70,
   step: 10,
-  // Per TiB. Filecoin is Warm Storage with two copies. The others were read off the bar heights
-  // in the design as $ per TB ($16, $35, $70) and converted (× 1.0995). Confirm all four, and
-  // the plans named, before launch.
+  // Per TB. Filecoin is Warm Storage with two copies; the others are read off the bar heights in
+  // the design. Confirm all four, and the plans named, before launch.
   bars: [
     { label: 'Filecoin', note: '(Warm Storage)', value: 5, highlight: true },
-    { label: 'Filebase', note: '(Pro Plan)', value: 17.59 },
-    { label: 'Pinata', note: '(Fiesta Plan)', value: 38.48 },
-    { label: 'Pinata', note: '(Picnic Plan)', value: 76.97 },
+    { label: 'Filebase', note: '(Pro Plan)', value: 16 },
+    { label: 'Pinata', note: '(Fiesta Plan)', value: 35 },
+    { label: 'Pinata', note: '(Picnic Plan)', value: 70 },
   ],
 }
 

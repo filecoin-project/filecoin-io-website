@@ -80,9 +80,9 @@ export const PRICING: {
 } = {
   title: '比其他固定服务便宜 3 倍',
   body: '存储同样的固定数据，Filecoin 的成本不到固定服务商收费的三分之一。',
-  axisLabel: '美元 / TiB / 月',
-  unit: '美元每 TiB 每月',
-  valueHeading: '美元每 TiB 每月',
+  axisLabel: '美元 / TB / 月',
+  unit: '美元每 TB 每月',
+  valueHeading: '美元每 TB 每月',
   max: en.PRICING.max,
   step: en.PRICING.step,
   // The English bars' figures, with the plan notes translated.

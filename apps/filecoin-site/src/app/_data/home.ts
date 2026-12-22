@@ -136,21 +136,21 @@ export const COST_COMPARISON: {
   step: number
   bars: CostBar[]
 } = {
-  title: 'Store 4.6X more data for the same cost',
+  title: 'Store 4.3X more data for the same cost',
   body: 'Filecoin enables you to store more data quickly without worrying about cost.',
-  axisLabel: 'Data per $100 (in TiB)',
+  axisLabel: 'Data per $100 (in TB)',
   max: 20,
   step: 5,
-  // TiB per $100 at each provider's monthly price per TiB (1 TiB = 1.0995 TB). Filecoin is Warm
-  // Storage with two copies ($5, so 20 TiB). AWS S3 is $0.023 per GB billed in binary GB
-  // ($23.55 per TiB, so 4.25 TiB); 20 / 4.25 is 4.7X, so the 4.6X headline holds. Backblaze B2
-  // is its list price ($6.95 per TB, $7.64 per TiB, so 13.1 TiB). Filebase is read off the bar
-  // height in the design (7.1 TB, so 6.5 TiB). Confirm all four before launch.
+  // TB (1,000 GB) per $100 at each provider's monthly price per TB. Filecoin is Warm Storage with
+  // two copies ($5, so 20 TB). AWS S3 is $0.023 per GB billed in binary GB (1 TB = 931.3 of
+  // them, so $21.42 per TB and 4.67 TB); 20 / 4.67 is 4.3X, the headline. Backblaze B2 is its
+  // list price ($6.95 per TB, so 14.4 TB). Filebase is read off the bar height in the design.
+  // Confirm all four before launch.
   bars: [
     { label: 'Filecoin', value: 20, highlight: true },
-    { label: 'Backblaze B2', value: 13.1 },
-    { label: 'Filebase', value: 6.5 },
-    { label: 'AWS S3', value: 4.25 },
+    { label: 'Backblaze B2', value: 14.4 },
+    { label: 'Filebase', value: 7.1 },
+    { label: 'AWS S3', value: 4.67 },
   ],
 }
 

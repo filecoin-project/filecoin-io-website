@@ -36,13 +36,10 @@ export type Offer = {
 export const WARM_STORAGE: Offer = {
   name: 'Filecoin Warm Storage',
   body: 'For files you read and write often.',
-  // $2.50 per TiB per month for each copy; the price leads with the default of two copies.
-  price: {
-    from: 'Two copies',
-    amount: '$5.00',
-    unit: 'per TiB per month',
-    note: 'Or $2.50 per TiB per month for a single copy.',
-  },
+  // $5 per TB per month with two copies, the starting price for resilient storage set in the
+  // Pricing Page tab of the website changes doc (22 December 2026). The site prices in TB
+  // throughout; the single-copy price is not shown.
+  price: { from: 'Two copies', amount: '$5.00', unit: 'per TB per month' },
   bestFor: 'Apps, datasets and media libraries in daily use',
   features: [
     'Upload and fetch files with a few lines of code',
@@ -60,9 +57,8 @@ export const ARCHIVAL_STORAGE: Offer = {
   name: 'Filecoin Archival Storage',
   body: 'Keep your data secure with an affordable, independent layer of storage redundancy.',
   // Confirm with MPG before launch: the old site said $4, Slack said $2, possibly with two
-  // copies required. $2 per TB with two copies is used here until it is confirmed, shown per
-  // TiB ($2.00 × 1.0995 = $2.20).
-  price: { from: 'From', amount: '$2.20', unit: 'per TiB per month' },
+  // copies required. $2 with two copies is used here until it is confirmed.
+  price: { from: 'From', amount: '$2.00', unit: 'per TB per month' },
   bestFor:
     'Long-term backups, disaster recovery, media archives, and static or infrequently accessed data.',
   features: [
@@ -79,14 +75,11 @@ export const ARCHIVAL_STORAGE: Offer = {
 export const ENTERPRISE_STORAGE: Offer = {
   name: 'Fil One S3-Compatible Object Storage',
   body: 'For teams that already use Amazon S3 tools.',
-  // Fil One's published list price is $5.99 per TB (1 TB = 1,000 GB; filone.com/pricing,
-  // checked 15 December 2026). It stays in TB, matching Fil One's own page, until Fil One
-  // decides whether to price in TiB; the note converts it ($5.99 × 1.0995 = $6.59).
+  // Fil One's published list price (filone.com/pricing, checked 15 December 2026).
   price: {
     from: 'Flat rate',
     amount: '$5.99',
     unit: 'per TB per month',
-    note: 'That’s $6.59 per TiB per month.',
   },
   bestFor: 'Companies moving storage they already run on S3',
   features: [

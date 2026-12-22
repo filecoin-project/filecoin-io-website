@@ -114,11 +114,11 @@ export const PRICING: {
   unit: string
   valueHeading: string
 } = {
-  title: '少付 78%，存更多',
+  title: '少付 77%，存更多',
   body: '独立提供者为你的数据存储相互竞争，所以你付得更少。',
-  axisLabel: '美元 / TiB / 月',
-  unit: '美元每 TiB 每月',
-  valueHeading: '美元每 TiB 每月',
+  axisLabel: '美元 / TB / 月',
+  unit: '美元每 TB 每月',
+  valueHeading: '美元每 TB 每月',
   max: en.PRICING.max,
   step: en.PRICING.step,
   // The English bars' figures, with the Filecoin bar's note translated.
