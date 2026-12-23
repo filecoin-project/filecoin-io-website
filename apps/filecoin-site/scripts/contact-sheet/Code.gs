@@ -34,25 +34,9 @@ var FORMS = {
       "Project and storage needs",
       "Data in the next 12 months",
       "Page",
-      // Added after the sheet went live, so they come after "Page" and older rows keep their
-      // columns. A sheet whose header row already exists needs these three headers typed in.
-      "Ready to start storing",
-      "Paying customers",
-      "Six-month roadmap",
     ],
     row: function (data) {
-      return [
-        data.fullName,
-        data.email,
-        data.company,
-        data.intent,
-        data.project,
-        data.volume,
-        data.page,
-        data.timing,
-        data.customers,
-        data.roadmap,
-      ];
+      return [data.fullName, data.email, data.company, data.intent, data.project, data.volume, data.page];
     },
   },
   provider: {
