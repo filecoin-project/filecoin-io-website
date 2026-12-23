@@ -7,7 +7,9 @@ import { checkBotId } from 'botid/server'
  * - Vercel BotID: instrumentation-client.ts attaches an invisible browser challenge to POSTs to
  *   FORM_ENDPOINTS (src/app/_constants/formEndpoints.ts), and checkBotId() reads its verdict. It
  *   only runs on a Vercel deployment; `next dev` and `next start` (CI) skip it. If BotID itself
- *   fails, the submission goes through, so a misconfigured project loses no leads.
+ *   fails, the submission is refused with a 503, so the form asks the visitor to try again: a
+ *   check that errors can't be used to slip past it. Setting BOTID_FAIL_OPEN=1 in the Vercel
+ *   project lets submissions through instead, as a stopgap while BotID is being fixed.
  * - Honeypot: the forms send their hidden "website" field. People never fill it in, so a value
  *   means a bot; it gets the usual success answer and nothing is saved.
  *
@@ -18,10 +20,20 @@ import { checkBotId } from 'botid/server'
 export async function screenSubmission(
   body: unknown,
 ): Promise<Response | null> {
-  if (await isBot()) {
+  const verdict = await botVerdict()
+  if (verdict === 'bot') {
     return Response.json(
       { ok: false, error: 'The submission could not be verified.' },
       { status: 403 },
+    )
+  }
+  if (verdict === 'unchecked') {
+    return Response.json(
+      {
+        ok: false,
+        error: 'The submission could not be checked. Please try again.',
+      },
+      { status: 503 },
     )
   }
   if (filledHoneypot(body)) {
@@ -30,14 +42,22 @@ export async function screenSubmission(
   return null
 }
 
-async function isBot(): Promise<boolean> {
-  if (!process.env.VERCEL) return false
+/** 'unchecked' means BotID itself failed, so nothing is known about the sender. */
+async function botVerdict(): Promise<'human' | 'bot' | 'unchecked'> {
+  if (!process.env.VERCEL) return 'human'
   try {
     const verification = await checkBotId()
-    return verification.isBot
+    return verification.isBot ? 'bot' : 'human'
   } catch (error) {
-    console.error('BotID check failed; the submission was let through:', error)
-    return false
+    if (process.env.BOTID_FAIL_OPEN === '1') {
+      console.error(
+        'BotID check failed; let through (BOTID_FAIL_OPEN=1):',
+        error,
+      )
+      return 'human'
+    }
+    console.error('BotID check failed; the submission was refused:', error)
+    return 'unchecked'
   }
 }
 

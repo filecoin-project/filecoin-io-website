@@ -4,7 +4,7 @@
 import { PATHS } from '@/constants/paths'
 
 import { offHome, START_CARDS, type StartCard } from '@/data/home'
-import { CONTACT, STORE } from '@/data/links'
+import { CONTACT, DOCS, STORE } from '@/data/links'
 
 export const PATH = PATHS.PRICING.path
 export const TITLE = 'Pricing'
@@ -36,7 +36,10 @@ export type Offer = {
 export const WARM_STORAGE: Offer = {
   name: 'Filecoin Warm Storage',
   body: 'For files you read and write often.',
-  price: { from: 'From', amount: '$2.50', unit: 'per TB per month' },
+  // $5 per TB per month with two copies, the starting price for resilient storage set in the
+  // Pricing Page tab of the website changes doc (22 December 2026). The site prices in TB
+  // throughout; the single-copy price is not shown.
+  price: { from: 'Two copies', amount: '$5.00', unit: 'per TB per month' },
   bestFor: 'Apps, datasets and media libraries in daily use',
   features: [
     'Upload and fetch files with a few lines of code',
@@ -45,7 +48,7 @@ export const WARM_STORAGE: Offer = {
   ],
   cta: {
     label: 'Get started',
-    href: 'https://filecoin.cloud/',
+    href: DOCS,
     ref: 'pricing-warm-get-started',
   },
 }
@@ -70,9 +73,9 @@ export const ARCHIVAL_STORAGE: Offer = {
 }
 
 export const ENTERPRISE_STORAGE: Offer = {
-  name: 'Fil One Enterprise Storage',
+  name: 'Fil One S3-Compatible Object Storage',
   body: 'For teams that already use Amazon S3 tools.',
-  // Fil One's published list price (fil.one/pricing, checked 12 October 2026).
+  // Fil One's published list price (filone.com/pricing, checked 15 December 2026).
   price: {
     from: 'Flat rate',
     amount: '$5.99',
@@ -96,7 +99,7 @@ export const ENTERPRISE_STORAGE: Offer = {
 export const HERO_PLANS = [
   { label: 'Warm', offer: WARM_STORAGE },
   { label: 'Archival', offer: ARCHIVAL_STORAGE },
-  { label: 'Enterprise', offer: ENTERPRISE_STORAGE },
+  { label: 'S3-compatible', offer: ENTERPRISE_STORAGE },
 ].map(({ label, offer: { price } }) => ({
   label,
   from: price.from,
@@ -106,7 +109,7 @@ export const HERO_PLANS = [
 
 export const PLANS: { title: string; body: string; offers: Offer[] } = {
   title: 'Three ways to store on Filecoin',
-  body: 'Warm storage for data you use often, archival storage for data you keep, and enterprise storage if you already work with S3.',
+  body: 'Warm storage for data you use often, archival storage for data you keep, and S3-compatible object storage if you already work with S3.',
   offers: [WARM_STORAGE, ARCHIVAL_STORAGE, ENTERPRISE_STORAGE],
 }
 

@@ -85,12 +85,13 @@ export const PRICING: {
   valueHeading: '美元每 TB 每月',
   max: en.PRICING.max,
   step: en.PRICING.step,
-  bars: [
-    { label: 'Filecoin', note: '（温存储）', value: 5, highlight: true },
-    { label: 'Filebase', note: '（Pro 套餐）', value: 16 },
-    { label: 'Pinata', note: '（Fiesta 套餐）', value: 35 },
-    { label: 'Pinata', note: '（Picnic 套餐）', value: 70 },
-  ],
+  // The English bars' figures, with the plan notes translated.
+  bars: en.PRICING.bars.map((bar, i) => ({
+    ...bar,
+    note: ['（温存储）', '（Pro 套餐）', '（Fiesta 套餐）', '（Picnic 套餐）'][
+      i
+    ],
+  })),
 }
 
 export const MIGRATE = {

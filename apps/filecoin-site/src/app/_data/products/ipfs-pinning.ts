@@ -86,7 +86,8 @@ export const PRICING: {
   valueHeading: '$ per TB per month',
   max: 70,
   step: 10,
-  // Read off the bar heights in the design. Confirm all four, and the plans named, before launch.
+  // Per TB. Filecoin is Warm Storage with two copies; the others are read off the bar heights in
+  // the design. Confirm all four, and the plans named, before launch.
   bars: [
     { label: 'Filecoin', note: '(Warm Storage)', value: 5, highlight: true },
     { label: 'Filebase', note: '(Pro Plan)', value: 16 },

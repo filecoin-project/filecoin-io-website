@@ -121,8 +121,11 @@ Bot protection for the three form routes:
 - **Vercel BotID:** `instrumentation-client.ts` adds an invisible browser check
   to POSTs to the paths in `src/app/_constants/formEndpoints.ts`, and
   `src/app/_utils/formGuard.ts` answers a 403 to requests BotID calls a bot.
-  It runs only on Vercel deployments, and lets a submission through if the
-  check itself fails. It needs OIDC (on by default) in the Vercel project; Deep
+  It runs only on Vercel deployments. If the check itself fails, the route
+  answers a 503 and the form asks the visitor to try again; setting
+  `BOTID_FAIL_OPEN=1` in the Vercel project lets those submissions through
+  instead, as a stopgap while BotID is fixed. It needs OIDC (on by default) in
+  the Vercel project; Deep
   Analysis, switched on under Firewall → Configure, makes it stricter.
 - **Rate limit:** not in code. It is a Vercel Firewall rate-limit rule on
   `/api/contact`, `/api/partner` and `/api/provider`, per IP.

@@ -136,19 +136,21 @@ export const COST_COMPARISON: {
   step: number
   bars: CostBar[]
 } = {
-  title: 'Store 4.6X more data for the same cost',
+  title: 'Store 4.3X more data for the same cost',
   body: 'Filecoin enables you to store more data quickly without worrying about cost.',
   axisLabel: 'Data per $100 (in TB)',
   max: 20,
   step: 5,
-  // Filecoin and AWS S3 are set so the 4.6X headline holds (20 / 4.35); Backblaze B2 is its list
-  // price ($6.95 per TB per month, so 14.4 TB per $100); Filebase is read off the bar height in
-  // the design. Confirm all four before launch.
+  // TB (1,000 GB) per $100 at each provider's monthly price per TB. Filecoin is Warm Storage with
+  // two copies ($5, so 20 TB). AWS S3 is $0.023 per GB billed in binary GB (1 TB = 931.3 of
+  // them, so $21.42 per TB and 4.67 TB); 20 / 4.67 is 4.3X, the headline. Backblaze B2 is its
+  // list price ($6.95 per TB, so 14.4 TB). Filebase is read off the bar height in the design.
+  // Confirm all four before launch.
   bars: [
     { label: 'Filecoin', value: 20, highlight: true },
     { label: 'Backblaze B2', value: 14.4 },
     { label: 'Filebase', value: 7.1 },
-    { label: 'AWS S3', value: 4.35 },
+    { label: 'AWS S3', value: 4.67 },
   ],
 }
 
@@ -209,7 +211,7 @@ export const STORAGE_USE_CASES: {
     },
     {
       id: 'enterprise',
-      title: 'Enterprise',
+      title: 'S3-compatible',
       body: 'S3-compatible object storage from Fil One. Use the S3 SDKs and CLIs you already have, with client-side encryption and access control.',
       href: 'https://fil.one',
       ref: 'home-use-case-enterprise',

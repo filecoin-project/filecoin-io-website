@@ -2,8 +2,8 @@
  * <fil-plan-switch>: the pricing page hero animation, for "Open storage you control, at a lower
  * cost."
  *
- * A white plan card steps through the ways to store on Filecoin (Warm, Archival, Enterprise), its
- * price rolling to each plan's rate per TB per month. Each time, the data leaves the card as three
+ * A white plan card steps through the ways to store on Filecoin (Warm, Archival, S3-compatible),
+ * its price rolling to each plan's monthly rate. Each time, the data leaves the card as three
  * blue copies, one to each of three independent providers, which tick as their copy lands.
  *
  * A native Web Component (Shadow DOM, no dependencies). It fills its container's width at a
@@ -44,7 +44,12 @@ const wire = (x: number) => {
 }
 
 const DEFAULT_PLANS: Plan[] = [
-  { label: 'Warm', from: 'From', amount: '$2.50', unit: 'per TB per month' },
+  {
+    label: 'Warm',
+    from: 'Two copies',
+    amount: '$5.00',
+    unit: 'per TB per month',
+  },
   {
     label: 'Archival',
     from: 'From',
@@ -52,7 +57,7 @@ const DEFAULT_PLANS: Plan[] = [
     unit: 'per TB per month',
   },
   {
-    label: 'Enterprise',
+    label: 'S3-compatible',
     from: 'Flat rate',
     amount: '$5.99',
     unit: 'per TB per month',
@@ -203,7 +208,7 @@ export class FilPlanSwitch extends HTMLElement {
     if (!this.hasAttribute('aria-label')) {
       this.setAttribute(
         'aria-label',
-        'A storage plan card stepping through Warm, Archival and Enterprise prices per TB per month, with copies of the data going to three independent providers',
+        'A storage plan card stepping through Warm, Archival and S3-compatible monthly prices, with copies of the data going to three independent providers',
       )
     }
     this.build()

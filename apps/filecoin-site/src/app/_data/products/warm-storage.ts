@@ -116,21 +116,22 @@ export const PRICING: {
   unit: string
   valueHeading: string
 } = {
-  title: 'Pay 78% less to store more',
+  title: 'Pay 77% less to store more',
   body: 'Independent providers compete for your data storage, so you pay less.',
   axisLabel: '$ per TB / month',
   unit: 'dollars per TB per month',
   valueHeading: '$ per TB per month',
   max: 25,
   step: 5,
-  // AWS S3 is its standard tier list price; Filecoin is set so the 78% headline holds (5 / 23).
-  // Backblaze B2 is its list price; Filebase is read off the bar height in the design. Confirm
-  // all four before launch.
+  // Per TB (1,000 GB). Filecoin is Warm Storage with two copies. AWS S3 is its standard tier
+  // list price, $0.023 per GB billed in binary GB (1 TB = 931.3 of them, so $21.42); 5 / 21.42
+  // is 77% less, the headline. Backblaze B2 is its list price; Filebase is read off the bar
+  // height in the design. Confirm all four before launch.
   bars: [
-    { label: 'Filecoin', value: 5, highlight: true },
+    { label: 'Filecoin', note: '(two copies)', value: 5, highlight: true },
     { label: 'Backblaze B2', value: 6.95 },
     { label: 'Filebase', value: 15 },
-    { label: 'AWS S3', value: 23 },
+    { label: 'AWS S3', value: 21.42 },
   ],
 }
 
