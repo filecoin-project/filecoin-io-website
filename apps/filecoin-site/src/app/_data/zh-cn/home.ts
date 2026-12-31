@@ -10,17 +10,28 @@ import type {
   UseCase,
   CostBar,
 } from '@/data/home'
-import { CONSOLE, CONTACT, DOCS, PARTNER, STORE } from '@/data/links'
+import {
+  CONSOLE,
+  CONTACT,
+  DOCS,
+  PARTNER,
+  START_BUILDING,
+  STORE,
+} from '@/data/links'
 
 const zh = (path: string) => localePath('zh-cn', path)
 
 export const HERO = {
   // 英文版首页的公告链接到一篇没有中文版的文章，中文首页不显示公告。
   announcement: null,
-  title: ['保存互联网上', '最有价值的信息'],
-  body: 'Filecoin 是全球最大的开放存储网络，让数据安全、自主可控。',
-  primary: { label: '存储数据', href: zh(STORE), ref: 'home-hero-store-data' },
-  secondary: { label: '预约通话', href: CONTACT, ref: 'home-hero-talk-sales' },
+  title: ['大规模存储。', '始终由你掌控。'],
+  body: 'Filecoin 是全球最大的开放存储网络，让企业和开发者以高性价比存储数据，同时保有数据的所有权、控制权和独立验证能力。',
+  primary: {
+    label: '开始构建',
+    href: START_BUILDING,
+    ref: 'home-hero-start-building',
+  },
+  secondary: { label: '联系销售', href: CONTACT, ref: 'home-hero-talk-sales' },
 } as const
 
 export const TRUSTED_BY: typeof en.TRUSTED_BY = {
