@@ -20,8 +20,8 @@ export const HERO = {
     href: '/blog/New-Products-and-Reward-Mechanics-Optimize-the-Filecoin-Network-for-Enterprises-and-Agents',
   } as Announcement | null,
   /** Two lines on wider screens; wraps freely on phones. */
-  title: ["Storing the internet's", 'most valuable information'],
-  body: "Filecoin is the world's largest open storage network, built to keep data secure and sovereign.",
+  title: ['Store at scale.', 'Stay in control.'],
+  body: "Filecoin is the world's largest open storage network, enabling businesses and developers to store data cost-effectively while maintaining ownership, control and independent verification.",
   primary: { label: 'Store data', href: STORE, ref: 'home-hero-store-data' },
   secondary: {
     label: 'Schedule a call',
