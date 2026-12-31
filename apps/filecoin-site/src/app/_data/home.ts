@@ -1,7 +1,14 @@
 // Homepage copy and figures for the new build, section by section in page order.
 // Figures are placeholders taken from the Figma file until the live numbers are wired up.
 
-import { CONSOLE, CONTACT, DOCS, PARTNER, STORE } from '@/data/links'
+import {
+  CONSOLE,
+  CONTACT,
+  DOCS,
+  PARTNER,
+  START_BUILDING,
+  STORE,
+} from '@/data/links'
 
 type Announcement = {
   badge: string
@@ -22,9 +29,13 @@ export const HERO = {
   /** Two lines on wider screens; wraps freely on phones. */
   title: ['Store at scale.', 'Stay in control.'],
   body: "Filecoin is the world's largest open storage network, enabling businesses and developers to store data cost-effectively while maintaining ownership, control and independent verification.",
-  primary: { label: 'Store data', href: STORE, ref: 'home-hero-store-data' },
+  primary: {
+    label: 'Start building',
+    href: START_BUILDING,
+    ref: 'home-hero-start-building',
+  },
   secondary: {
-    label: 'Schedule a call',
+    label: 'Talk to sales',
     href: CONTACT,
     ref: 'home-hero-talk-sales',
   },
